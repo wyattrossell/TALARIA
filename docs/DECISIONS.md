@@ -1,0 +1,96 @@
+# TALARIA-8 MK I: decision log
+
+Every design decision for the OS is recorded here during the Phase 1 interview.
+Status values: **Decided**, **Proposed** (recommended, awaiting answer), **Open**.
+
+Reference documents in the repository root:
+`TALARIA-8 MK I Build Sheet.pdf` (rev 4, 2026-12-24) and `HERTZMES_OS_REQUIREMENTS.md` (Hertzmes 0.2.0).
+
+## Given by the project brief and build sheet (fixed)
+
+| Area | Fact |
+|---|---|
+| Purpose | Replace a Panasonic FZ-M1. Touch-screen clamshell for field radio work. |
+| Board | Radxa Dragon Q6A, Qualcomm QCS6490, ARM64, 8 GB RAM, M.2 2230 NVMe |
+| Screen | Final screen not selected: 8 to 9 inch touch, about 1,000 nits. The Radxa Display 8 HD (800x1280 DSI) is the bench screen only. |
+| Input | Touch screen and CNKHTECH KH-SK59-197 keyboard (59 backlit keys, USB). No pointer device. The layout may lack arrow and function keys. |
+| GPS | u-blox MAX-M10S on the board's serial pins |
+| LoRa | RAK4631-class (nRF52840 + SX1262, 915 MHz) on internal USB; re-flashable between Meshtastic and MeshCore; off when the computer is off |
+| SDR | Receive-only RTL-SDR class on internal USB; powered off when unused |
+| USB | Internal USB 2.0 hub with switchable port power (model not selected) |
+| Audio | One speaker with amplifier, one combined mic/headphone jack. Whether the Q6A jack has a mic input is unconfirmed. |
+| Power | Internal 3S1P pack (about 54 Wh) and hot-swap 3S3P tray (about 162 Wh). One TI BQ25798 per pack on I2C. LTC4417 priority controller. Pololu S13V25F12 12 V regulator. 12 V DC input, 10 to 16 V. |
+| Charging | OS sets charge rate over I2C: full for wall and vehicle, low for solar. Charging stops when the source falls to about 11.8 V. |
+| Dock | Vehicle dock: 12 V and USB over spring pins |
+| Radio | QRP Labs QMX over USB (audio and CAT), direct or through the dock |
+| Targets | 12 hour runtime; about 6.5 to 7 W indoors (est.) |
+| Future | Same OS on other ARM boards, down to 1 to 2 GB RAM |
+
+## Verified upstream facts
+
+Checked 2026-12-24. Each item lists how far it was verified.
+
+| # | Fact | Source | Confidence |
+|---|---|---|---|
+| F1 | A basic mainline device tree for the Dragon Q6A was submitted by Radxa (Xilin Wu) in September 2025 and applied. | [LKML v5 thread](https://lkml.iu.edu/2510.3/11431.html) | Verified from list archive |
+| F2 | A May 2026 six-patch series (Graham O'Connor) enables GPU, display pipeline, USB3 SuperSpeed and regulators, tested on mainline 7.0.9. | [LKML cover letter](https://lkml.iu.edu/2605.2/12735.html) | Posted; **merge status not verified** |
+| F3 | Wi-Fi and Bluetooth come from a Quectel FCU760K module (AIC8800D80 chipset), **not** a Qualcomm WCN chip. It needs an out-of-tree AIC8800 driver; there is no mainline driver. | [LKML cover letter](https://lkml.iu.edu/2605.2/12735.html), [LinuxGizmos](https://linuxgizmos.com/radxa-rolls-out-dragon-q6a-featuring-qualcomm-qcs6490-12-tops-npu-and-6th-gen-ai-engine/) | Verified from two sources |
+| F4 | Armbian publishes images for this board (26.11.3; Debian 13 minimal and Ubuntu 26.04 GNOME). The board boots through UEFI firmware and Armbian needs the latest UEFI release. | [Armbian board page](https://www.armbian.com/radxa-dragon-q6a/), [Radxa docs](https://docs.radxa.com/en/dragon/q6a/other-system/armbian) | Verified from search summary; pages not read in full |
+| F5 | On Armbian, the AIC8800 DKMS driver has failed to rebuild after kernel upgrades, removing Wi-Fi until reinstalled. | [Armbian forum](https://forum.armbian.com/topic/60133-wifi-gone-on-current-version/) | User reports |
+| F6 | Users report the Radxa Display 8 HD showing backlight but a black image on the Q6A. | [Radxa forum](https://forum.radxa.com/t/radxa-dragon-q6a-firmware-snapshot/28886) | User reports; current state unknown |
+| F7 | Radxa's officially supported systems are Qualcomm Linux (Yocto) and Android 14. | [Radxa docs](https://docs.radxa.com/en/dragon/q6a) | Verified |
+| F8 | Current PySide6-Essentials aarch64 wheels (6.10, 6.11) are tagged `manylinux_2_39`: they need glibc 2.39 or newer. Debian 12 (glibc 2.36) cannot install them; Debian 13 (glibc 2.41) can. | [PyPI](https://pypi.org/project/PySide6-Essentials), [Qt download mirror](https://download.qt.io/official_releases/QtForPython/pyside6-essentials/pyside6_essentials-6.11.1-cp310-abi3-manylinux_2_39_aarch64.whl.mirrorlist) | Wheel tag verified; install on Python 3.13 **not yet tried** |
+| F9 | The BQ25798 has no mainline Linux driver. A driver for its sibling, the BQ25792, was in review in mid 2026 (v7, partly applied). | [patchew v7](https://patchew.org/linux/20260603-bq25792-v7-0-d487bed276d0@flipper.net/), [TI E2E](https://e2e.ti.com/support/power-management-group/power-management/f/power-management-forum/1510424/bq25798-inquiry-about-available-driver-support-for-bq25798) | Verified as of mid 2026; later merge not checked |
+
+### Not yet verified
+
+- Whether suspend and resume work on this board under any kernel.
+- Whether the DSI bench panel and its touch controller work on mainline, and which kernel version first carries the May 2026 series.
+- State of audio (LPASS), video decode and the NPU on mainline.
+- Whether the AIC8800 module can be fully powered down (enable pin) or only soft-blocked with rfkill.
+- Whether the BQ25798 register map is close enough to the BQ25792 to reuse that driver.
+
+## Constraints from Hertzmes
+
+Hertzmes is the owner's own station program (Python 3.12, PySide6 QtWidgets, GPLv3) and the main application of this device. Its requirements file binds the OS as follows.
+
+| # | Constraint | Effect on the OS |
+|---|---|---|
+| H1 | glibc, aarch64, PySide6 wheel must install | Rules out Alpine and postmarketOS (musl). Needs glibc 2.39 or newer (F8). |
+| H2 | CPython 3.11 or newer; tested on 3.12 | Debian 13 ships 3.13: must be tested, in CI, before hardware arrives. |
+| H3 | X11 is the tested display path; Wayland untried | A Wayland desktop needs XWayland or Qt's Wayland plugin, and a test. |
+| H4 | Radio sound card must never be the default device and must receive no audio processing | Audio policy that pins defaults to the internal codec and leaves USB radio devices raw. |
+| H5 | Stable names for sound devices and serial ports | udev rules for the QMX, Digirig and the internal devices. |
+| H6 | Nothing may probe serial ports or pulse RTS/DTR | No ModemManager, no brltty. |
+| H7 | Hertzmes opens the GPS port itself; gpsd must not hold the same port | Conflicts with system GPS time sync. Needs a sharing design. **Open.** |
+| H8 | Clock within 1 second, offline | GPS time discipline or a real-time clock. |
+| H9 | Built-in updater picks x86-64 files on Linux | The OS packages and updates Hertzmes itself. |
+| H10 | Secrets are only obscured on Linux | Disk encryption and `0700` data folder. |
+| H11 | A default web browser reachable through `xdg-open` | Required for Winlink forms. |
+| H12 | VARA is not practical on ARM | Winlink over HF uses ARDOP. |
+
+## Hardware design points raised by the OS work
+
+These need an answer from the hardware side while the power board is still on paper.
+
+| # | Point | Why it matters |
+|---|---|---|
+| R1 | The BQ25798 is a charger, not a fuel gauge. It measures voltage and current but does not count charge. | Battery percentage from voltage alone is rough for lithium-ion, worst in the middle of the range and under load. A gauge chip per pack gives a trustworthy percentage and time remaining. |
+| R2 | All BQ25798 chips answer at the same fixed I2C address (to be confirmed in the datasheet). | Two chargers cannot share one I2C bus without a multiplexer or separate buses. |
+| R3 | The swap tray's charger sits on a removable sled. | The OS must handle that I2C device appearing and disappearing while running. |
+| R4 | "Fully off" for GPS needs a switch. | The MAX-M10S on serial pins stays powered unless a load switch on a GPIO cuts its supply. |
+| R5 | LoRa and SDR power go through the switchable USB hub. | The hub must support per-port power switching that really cuts VBUS; many hubs claim it and do not. |
+
+## Decisions
+
+| # | Area | Decision | Reason | Status |
+|---|---|---|---|---|
+| D1 | Approach | Custom Linux distribution on an existing base and the mainline kernel; no new kernel. | All the hardware has Linux drivers; a new kernel would take years and gain nothing. | Decided |
+| D2 | Users | The owner is the main user: field operations and radio integration. Other, non-technical users follow, so the system must be usable without training. | Owner's answer, round 1. | Decided |
+| D3 | Base system | Debian 13 (trixie), arm64, built with our own image tooling. Armbian is a reference for board support, not the base. | glibc 2.41 satisfies the PySide6 wheel (H1, F8). Largest package set, including Hamlib, rtl-sdr, Direwolf, FEX and Wine. Security updates come from Debian. Armbian already proves Debian 13 boots on this board (F4). | Decided |
+| D4 | Hardware status | No parts in hand; parts selected and case CAD started. Early milestones run in emulation and CI. | Owner's answer, round 1. | Decided |
+| D5 | Main application | Hertzmes is preinstalled, packaged by the OS and tested in CI on arm64. | It is the purpose of the device. | Proposed |
+| D6 | Version 1 definition of done | | | Open |
+| D7 | Kernel and boot chain | | | Open |
+| D8 | Final screen interface | | | Open |
+| D9 | Battery gauge | | | Open |
