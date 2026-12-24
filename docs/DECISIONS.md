@@ -3,7 +3,7 @@
 Every design decision for the OS is recorded here during the Phase 1 interview.
 Status values: **Decided**, **Proposed** (recommended, awaiting answer), **Open**.
 
-Reference documents: `docs/reference/TALARIA-8 MK I Build Sheet.pdf` (rev 4, 2026-12-24), `HARDWARE_MAP.md` (build sheet rev 7) and `HERTZMES_OS_REQUIREMENTS.md` (Hertzmes 0.2.0).
+Reference documents: the build sheet (rev 7) and `HARDWARE_MAP.md`, `HARDWARE_REVIEW.md` and `OPEN_ITEMS.md` under `docs/hardware/`, and `HERTZMES_OS_REQUIREMENTS.md` (Hertzmes 0.2.0).
 
 ## Given by the project brief and build sheet (fixed)
 
@@ -190,4 +190,4 @@ These do not block the milestones that need no hardware.
 - Winstar: driver chip and start-up sequence, touch controller chip and address.
 - CNKHTECH: backlight supply, key layout, USB IDs.
 - Bench: GPS baud rate and backup pin, 3.3 V header current limit, on-board hub port order.
-- `HARDWARE_REVIEW.md` and build sheet revision 7 are referenced by the map but are not in this repository.
+- The full list is kept in `docs/hardware/OPEN_ITEMS.md`.

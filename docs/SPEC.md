@@ -1,6 +1,6 @@
 # HELIOS OS specification
 
-Version 0.2 (draft for approval), 2026-12-24. Updated to match [HARDWARE_MAP.md](../HARDWARE_MAP.md), build sheet revision 7.
+Version 0.2 (draft for approval), 2026-12-24. Updated to match [HARDWARE_MAP.md](hardware/HARDWARE_MAP.md), build sheet revision 7.
 
 HELIOS OS is the operating system of the TALARIA-8 MK1 field computer. This document says what version 1 is. Each statement traces to a numbered decision (D), upstream fact (F), Hertzmes constraint (H) or hardware point (R) in [DECISIONS.md](DECISIONS.md). The visual identity is in [BRANDING.md](BRANDING.md).
 

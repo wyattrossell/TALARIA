@@ -10,7 +10,7 @@ Every milestone from 3 onward reports measured idle and headless RAM against the
 
 | # | Milestone | Done when | Needs |
 |---|---|---|---|
-| H | Hardware review | The hardware session has answered [docs/HARDWARE_REVIEW_PROMPT.md](docs/HARDWARE_REVIEW_PROMPT.md); `HARDWARE_MAP.md` exists; the spec is updated to match; the owner approves both | Owner |
+| H | Hardware review | The hardware session has answered [docs/HARDWARE_REVIEW_PROMPT.md](docs/HARDWARE_REVIEW_PROMPT.md); `docs/hardware/HARDWARE_MAP.md` exists; the spec is updated to match; the owner approves both | Owner |
 
 ## Version 1
 
