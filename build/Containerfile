@@ -1,0 +1,44 @@
+# HELIOS OS build container.
+#
+# Every build runs inside this image so that the result does not depend on
+# the machine doing the building. Two things are pinned:
+#   1. the base image, by digest (a tag can be moved; a digest cannot);
+#   2. the Debian package archive, by snapshot date, so the same tool
+#      versions are installed no matter when the image is built.
+# To update either, change both values together and record why in the commit.
+
+FROM debian:trixie-20261218-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
+
+ARG SNAPSHOT=20261218T000000Z
+ENV DEBIAN_FRONTEND=noninteractive \
+    LC_ALL=C.UTF-8 \
+    TZ=UTC
+
+# Plain http is deliberate: the slim image has no certificate store yet, and
+# apt verifies every package against Debian's signing keys regardless.
+RUN rm -f /etc/apt/sources.list.d/debian.sources \
+ && printf '%s\n' \
+      "deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/${SNAPSHOT} trixie main" \
+      "deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/${SNAPSHOT} trixie-updates main" \
+      "deb [check-valid-until=no] http://snapshot.debian.org/archive/debian-security/${SNAPSHOT} trixie-security main" \
+      > /etc/apt/sources.list \
+ && printf '%s\n' 'Acquire::Retries "5";' 'APT::Install-Recommends "false";' \
+      > /etc/apt/apt.conf.d/90helios \
+ && apt-get update \
+ && apt-get install -y \
+      ca-certificates \
+      dosfstools \
+      e2fsprogs \
+      fdisk \
+      git \
+      make \
+      mmdebstrap \
+      mtools \
+      python3 \
+      qemu-efi-aarch64 \
+      qemu-system-arm \
+      xz-utils \
+ && apt-get clean \
+ && find /var/lib/apt/lists -type f -delete
+
+WORKDIR /work
