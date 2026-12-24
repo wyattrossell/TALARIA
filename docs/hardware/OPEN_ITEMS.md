@@ -59,6 +59,6 @@ Each item is meant to become a GitHub issue. Close it in the same commit that up
 
 | # | Item |
 |---|---|
-| 29 | OS documents out of step with the hardware map: the hardware table at the top of `DECISIONS.md` still lists a hub with switchable port power and an unconfirmed microphone input; R5 still routes LoRa and SDR power through the hub; `SPEC.md` section 16 and roadmap milestone 0 name a separate private `helios-os` repository while the work is in this one; roadmap milestone 8 still says the clock "stays within one second offline" with no time limit. |
+| 29 | OS documents out of step with the hardware map: the hardware table at the top of `DECISIONS.md` still lists a hub with switchable port power and an unconfirmed microphone input; R5 still routes LoRa and SDR power through the hub; roadmap milestone 8 still says the clock "stays within one second offline" with no time limit. |
 | 30 | Choose the backlight driver chip (candidate: Diodes AL8860, one per string) and check it against its datasheet. |
 | 31 | The on-board clock: a third-party port describes it to Linux as `st,m41t11` at i2c10 address 0x68 using the `rtc-ds1307` driver, untested. Try that in milestone 1 before relying on the DS3231. |
