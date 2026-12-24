@@ -7,7 +7,7 @@ from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table,
 from reportlab.graphics.shapes import Drawing, Rect, String, Polygon, Line, Circle, PolyLine
 
 out = sys.argv[1]
-REV = "Revision 7, 24 December 2026"
+REV = "Revision 8, 24 December 2026"
 
 OLIVE = colors.HexColor("#5B6236")
 OLIVE_D = colors.HexColor("#3A4022")
@@ -75,15 +75,11 @@ story.append(Paragraph("Running parts list and to-dos. %s. Figures marked (est.)
 
 story.append(Paragraph("Changes in this revision", H2))
 story += bullets([
-    "This revision brings the hardware into line with the HELIOS OS decisions. The full review, with sources, is in HARDWARE_REVIEW.md, and the pin, bus, USB and power assignments are in HARDWARE_MAP.md.",
-    "Radio toggles now cut power: a load switch each for GPS, LoRa and SDR, driven from the board's pins. The hub no longer needs switchable ports.",
-    "Charging: charger switching set to 1.5 MHz to keep harmonics out of the 20 m band, and a voltage supervisor now enforces the 11.8 V rule in hardware.",
-    "Added on the power board: an I/O expander for status lines, an LED dimmer chip for the red lights and keyboard backlight, and a separate 5 V supply for peripherals that is off whenever the computer is off.",
-    "Display adapter now carries its own backlight driver (two LED strings, 240 mA each) because the panel needs about 4.3 W of backlight.",
-    "Audio: the board's own jack has a microphone input, so no USB audio board. A small amplifier feeds the speaker.",
-    "Added: lid sensor, a heat path from the processor to an aluminium plate in the base floor, outside access to the recovery (EDL) button, and an antenna plan.",
-    "Storage set at 256 GB. USB ports assigned. LoRa module fixed as the RAK4631 (not the RAK4631-R).",
-    "Earlier changes (fuel gauges, I2C multiplexer, Winstar screen, CNKHTECH keyboard, 12 V charging, 9-cell tray) are carried forward.",
+    "Parts are now pinned to part numbers and sources. The full list, with what is locked and what is still waiting, is in docs/hardware/BOM.md.",
+    "Prototyping is split into three phases. Phase A (board, bench screen, GPS, LoRa, SDR and breakout boards) can be ordered now, for roughly $480. Phase B is the power bench, roughly $810. Phase C is the custom boards and final parts, which wait on vendor answers.",
+    "The I2C multiplexer moves to address 0x73. The LED dimmer chip answers on 0x70 at power-up, which was the multiplexer's address. Found by the OS review and confirmed in the maker's datasheet.",
+    "SDR fixed as the RTL-SDR Blog V4, with the V3 as a substitute. Storage fixed as an NVMe drive for the prototype. A second clock chip (DS3231) is fitted on the prototype.",
+    "Revision 7 changes (load switches, 1.5 MHz chargers, 11.8 V supervisor, backlight driver, lid sensor, heat path, antenna plan) are carried forward.",
 ])
 
 story.append(Paragraph("Locked-in decisions", H2))
@@ -96,12 +92,12 @@ story.append(table([
     ["Audio", "The board's own combined microphone and headphone jack, brought to the case wall. One small internal speaker on a mono amplifier that the OS switches on and off."],
     ["GPS", "u-blox MAX-M10S on the board's second serial port (header pins 23 and 24), with its time pulse on pin 7. Power through a load switch; its backup supply stays fed so it restarts quickly."],
     ["LoRa mesh radio", "Built-in RAK4631-class module (nRF52840 with SX1262, 915 MHz) on an internal USB port with an external antenna connector. It runs Meshtastic or MeshCore and is re-flashed from the computer, which can pulse its reset line to enter the bootloader. Power through a load switch on a supply that is off whenever the computer is off. Must be the RAK4631, not the RAK4631-R."],
-    ["SDR", "Built-in receive-only RTL-SDR Blog V3 or V4 (RTL2832U chip) on the internal hub with an external antenna connector. Power through a load switch; off when not in use."],
+    ["SDR", "Built-in receive-only RTL-SDR Blog V4 (RTL2832U chip; the V3 is an accepted substitute) on the internal hub with an external antenna connector. Power through a load switch; off when not in use."],
     ["Radio toggles", "Switched from the OS, and off means unpowered. GPS, LoRa and SDR each have a load switch. Wi-Fi and Bluetooth share one module with a power switch already on the board. No hardware kill switches."],
     ["Batteries", "Internal pack: 3 cells in series (3S1P, about 54 Wh). Hot-swap tray: 9 cells (3S3P, about 162 Wh). All 21700 lithium-ion. The bay also accepts 3-cell and 6-cell sleds."],
     ["Tray access", "Tray drops out of the bottom on a latch. Each pack has its own pack manager and charger."],
     ["Fuel gauge", "TI BQ40Z50-R2 pack manager on each pack: fuel gauge, protection and cell balancing in one chip, read by the OS over SMBus. It stays with the pack, so a swapped-in sled reports its own charge."],
-    ["Pack data bus", "Header pins 3 and 5 at 100 kHz. A TCA9548A multiplexer gives the internal pack, the tray charger and the tray gauge their own branches, so pulling the tray cannot lock the bus. A 16-bit I/O expander on the same bus reads the status lines."],
+    ["Pack data bus", "Header pins 3 and 5 at 100 kHz. A TCA9548A multiplexer at address 0x73 gives the internal pack, the tray charger and the tray gauge their own branches, so pulling the tray cannot lock the bus. A 16-bit I/O expander on the same bus reads the status lines."],
     ["Charging input", "One 12 V DC input on a locking connector (Anderson Powerpole class). Works from 10 to 16 V. Fuse, reverse-polarity protection, surge clamp and a common-mode choke on the input."],
     ["Charge sources", "Wall: 12 V power brick. Vehicle: fused outlet cable. Solar: through a 12 V charge controller."],
     ["Chargers", "TI BQ25798 buck-boost charger for each pack (3.6 to 24 V input, up to 5 A). Switching at 1.5 MHz. With no OS running they charge at a safe default of 12.6 V and 1 A per pack. The OS raises the rate over I2C: full rate for wall and vehicle, low rate for solar."],
@@ -109,7 +105,7 @@ story.append(table([
     ["Power path", "LTC4417 priority controller. Priority 1: 12 V DC input or dock. Priority 2: swap tray. Priority 3: internal pack."],
     ["12 V rail", "Pololu S13V25F12 buck-boost regulator after the controller feeds the board, the backlight driver and the peripheral supply."],
     ["Peripheral supply", "A separate 5 V supply for the hub, LoRa, SDR, speaker amplifier and keyboard backlight. It follows the board's 3.3 V rail, so it is off whenever the computer is off."],
-    ["Storage", "256 GB. A UFS module if one can be bought, otherwise an M.2 2230 NVMe drive."],
+    ["Storage", "256 GB M.2 2230 NVMe drive for the prototype. A Radxa UFS module remains an option for the final unit."],
     ["USB", "USB 3.1 port: the external USB-A socket, also used for recovery. USB 2.0 ports: keyboard, LoRa, and a small internal hub for the SDR and the dock contacts. The dock and the external socket never share a port."],
     ["Recovery and debug", "The recovery (EDL) button is reachable from outside through a plunger under the audio-jack cover. The serial console is on an internal 3-pin header (pins 8, 10 and ground)."],
     ["Lid sensor", "Hall-effect switch in the base and a magnet in the lid."],
@@ -150,7 +146,7 @@ story.append(table([
 ], [170, 342]))
 
 story.append(Paragraph("Parts list", H2))
-story.append(Paragraph("Stage 1 gets the board running. Order stage 2 after the bench tests. "
+story.append(Paragraph("Stage 1 is prototype phase A and can be ordered now. Stage 2 is the power bench and the final screen. Stage 3 is the case and keyboard. "
                        "Prices are as listed on 24 December 2026 and will change.", SMG))
 story.append(Spacer(1, 5))
 A = "https://"
@@ -164,44 +160,47 @@ story.append(table([
     ["1", "SparkFun MAX-M10S GPS breakout", "1",
      link(A + "www.sparkfun.com/sparkfun-gnss-receiver-breakout-max-m10s-qwiic.html", "SparkFun"), "$45.95"],
     ["1", "Active GPS antenna", "1", "Any", "To price"],
-    ["1", "Storage, 256 GB: Radxa UFS module, or an M.2 2230 NVMe drive", "1", "Radxa partners or any", "To price"],
+    ["1", "256 GB M.2 2230 NVMe drive", "1", "Any", "About $35 (est.)"],
     ["1", "USB-A to USB-A cable (for recovery) and a 3.3 V USB serial adapter (for the console)", "1 each", "Any", "To price"],
     ["1", "Coin cell with a 2-pin 1.25 mm lead for the board's clock", "1", "Radxa partners or any", "To price"],
-    ["1", "12 V DC power brick, 6 to 8 A", "1", "Any", "To price"],
+    ["1", "Radxa Power PD 30W (USB-C, 12 V) for the bench", "1", "Radxa partners", "To price"],
+    ["2", "12 V DC power brick, 6 to 8 A", "1", "Any", "To price"],
     ["1", "Low-profile heatsink for a Pi-size board", "1", "Any", "To price"],
     ["2", "Winstar WF80GSYAUMNG0 8 inch DSI touch panel (First Components part WF80-8001280GM#0SP3-FC)", "1 + 1 spare",
      link("https://first-components.com/it/wf80-8001280gm0sp3-fc", "First Components") + " (not orderable online when checked; ask about stock)", "EUR 85.10"],
     ["2", "ZIF connectors for the panel: 40-pin and 10-pin, 0.5 mm pitch", "2 each", "First Components or any", "About EUR 2 each"],
     ["2", "Display adapter board (our design): 39-pin 0.3 mm cable in, panel and touch connectors out, two-channel LED backlight driver (240 mA per channel)", "1", "Custom PCB", "About $15 in parts (est.)"],
     ["2", "Anti-glare film for an 8 inch screen", "1", "Any", "To price"],
-    ["2", "Pololu S13V25F12 12 V regulator", "1",
+    ["1", "Pololu S13V25F12 12 V regulator", "1",
      link(A + "www.pololu.com/product/4984", "Pololu"), "$18.95"],
     ["2", "LTC4417 controller chip (for our own board)", "2",
      link(A + "www.digikey.com/en/products/detail/analog-devices-inc/LTC4417IUF-PBF/3838535", "DigiKey"), "$12.19 each"],
     ["2", "DC1717B demo board (optional, for bench testing)", "1",
      link(A + "digikey.com/product-detail/en/linear-technology-analog-devices/DC1717A/DC1717A-ND/3973498", "DigiKey"), "$118.28"],
-    ["2", "TI BQ25798 charger (chip or breakout), one per pack",
-     "2 + 1 per spare sled", link(A + "www.ti.com/product/BQ25798", "TI product page"), "To price"],
+    ["2", "TI BQ25798EVM charger evaluation board (bench); BQ25798 chips for our board, one per pack",
+     "1 board", link(A + "www.ti.com/tool/BQ25798EVM", "TI; sold by DigiKey"), "$186.25"],
     ["2", "21700 cells, 5,000 mAh class (Molicel P50B or higher capacity)", "12 + spares",
-     link(A + "www.18650batterystore.com/products/molicel-21700-p50b-5000mah-50a-battery", "18650BatteryStore"), "To price"],
-    ["2", "TI BQ40Z50-R2 pack manager with protection MOSFETs and sense resistor, one per pack", "2 + 1 per spare sled",
-     link("https://www.ti.com/product/BQ40Z50", "TI product page"), "To price"],
+     link(A + "www.18650batterystore.com/products/molicel-21700-p50b-5000mah-50a-battery", "18650BatteryStore"), "$9.99 to $11.99 each"],
+    ["2", "TI BQ40Z50EVM-561 pack manager evaluation board (bench); BQ40Z50-R2 chips for our pack boards", "1 board",
+     link("https://www.digikey.com/en/products/detail/texas-instruments/BQ40Z50EVM-561/4996086", "DigiKey"), "$87.50"],
     ["2", "TI EV2400 interface adapter, to configure the pack managers", "1", "TI or a distributor", "About $250 (est.)"],
-    ["2", "I2C multiplexer, TI TCA9548A", "1", "Any", "To price"],
-    ["2", "16-bit I2C I/O expander, TCA9535 class", "1", "Any", "About $2 (est.)"],
-    ["2", "Four-channel I2C LED dimmer, PCA9633 class, with a transistor for the keyboard backlight", "1", "Any", "About $3 (est.)"],
-    ["2", "Load switches: two 5 V (LoRa, SDR), one 3.3 V (GPS), one spare", "4", "Any", "About $1 each (est.)"],
-    ["2", "5 V, 2.5 A step-down regulator with an enable pin (peripheral supply)", "1", "Any", "About $10 (est.)"],
+    ["1", "I2C multiplexer, TI TCA9548A (SparkFun BOB-16784 for the bench), set to 0x73", "1", link("https://www.sparkfun.com/products/14685","SparkFun"), "$6.95"],
+    ["1", "DS3231 clock breakout", "1", "Any", "About $14 (est.)"],
+    ["2", "16-bit I2C I/O expander, TI TCA9535", "1", "Any", "About $2 (est.)"],
+    ["2", "Four-channel I2C LED dimmer, NXP PCA9633, with a transistor for the keyboard backlight", "1", "Any", "About $3 (est.)"],
+    ["1", "Load switches, TI TPS22918, with SOT-23-6 adapter boards: LoRa, SDR, GPS and a spare", "4", "Any", "About $1 each (est.)"],
+    ["1", "SparkFun BabyBuck 5 V regulator, COM-21256 (peripheral supply)", "1", link("https://www.sparkfun.com/sparkfun-babybuck-regulator-breakout-5v-ap63357.html","SparkFun"), "$5.95"],
+    ["1", "Pololu Mini Pushbutton Power Switch LV, item 2808 (power-off test)", "1", link("https://www.pololu.com/product/2808","Pololu"), "$4.95"],
     ["2", "Voltage supervisor with hysteresis for the 11.8 V rule", "1", "Any", "About $2 (est.)"],
     ["2", "Micro-power 3 V regulator for the GPS backup supply", "1", "Any", "About $1 (est.)"],
-    ["2", "Hall-effect switch (DRV5032 class) and a small magnet", "1", "Any", "About $2 (est.)"],
+    ["1", "Hall-effect switch, TI DRV5032, and a small magnet", "1", "Any", "About $3 (est.)"],
     ["2", "10 kilohm thermistors (103AT type) for the packs", "2 + 1 per spare sled", "Any", "To price"],
     ["2", "Powerpole connectors, fused vehicle outlet cable, inline fuses", "Set", "Any", "To price"],
     ["2", "Input protection: surge clamp diode, reverse-polarity MOSFET, common-mode choke", "Set", "Any", "To price"],
-    ["2", "RAK4631 LoRa core (not the RAK4631-R) with a mini base board, 915 MHz, with antenna", "1", "Any RAK reseller", "To price"],
-    ["2", "Small speaker and a mono amplifier board with a shutdown pin (PAM8302 class)", "Set", "To select", "To price"],
-    ["2", "RTL-SDR Blog V3 or V4 receiver (RTL2832U)", "1", "RTL-SDR Blog store or a reseller", "To price"],
-    ["2", "Small internal USB 2.0 hub, four ports (port switching not needed)", "1", "To select", "About $5 (est.)"],
+    ["1", "RAKwireless Mini Meshtastic Starter Kit US915: RAK19003 base, RAK4631 core, antennas", "1", link("https://store.rokland.com/products/rakwireless-mini-meshtastic-starter-kit-us915-rak19003-4631-sku-115093","Rokland"), "$31.97"],
+    ["1", "PAM8302 mono amplifier breakout with shutdown pin, and a small 8 ohm speaker", "Set", "Any", "About $6 (est.)"],
+    ["1", "RTL-SDR Blog V4 receiver (V3 accepted)", "1", "RTL-SDR Blog store or a reseller", "About $35 (est.)"],
+    ["1", "Adafruit CH334F Mini 4-Port USB Hub Breakout, part 5997", "1", link("https://www.adafruit.com/product/5997","Adafruit"), "About $5 to $6.50"],
     ["2", "Flexible Wi-Fi antennas, two, with leads to suit the board's connectors", "2", "Any, once the connector type is known", "To price"],
     ["2", "Pure nickel strip, fish paper, ferrites, P-channel MOSFETs", "Set", "Any", "To price"],
     ["3", "CNKHTECH KH-SK59-197 sealed silicone keyboard", "1 + 1 spare", link("https://www.metal-keyboard.com/ProductDetail/131.html", "CNKHTECH") + " (price by quote)", "To quote"],
@@ -217,8 +216,8 @@ story.append(Paragraph("Removed since revision 1: IP2368 USB-C charger boards, U
 
 story.append(Paragraph("To-dos", H2))
 story.append(todo([
-    "Create the GitHub repositories for the project (hardware files and the OS).",
-    "Order stage 1 parts.",
+    "Done: the project repository is github.com/wyattrossell/TALARIA. Open items are tracked there as issues.",
+    "Order the phase A parts (stage 1 in the list above).",
     "Bench test: boot the Q6A on Radxa OS and confirm the Display 8 HD shows an image, touch works and rotation to landscape works.",
     "Bench test: confirm GPS fix and time over the serial pins.",
     "Ask First Components (or Winstar) about stock and shipping to the United States for the WF80GSYAUMNG0. Download the datasheet for the pinout, backlight ratings and panel start-up code.",
@@ -243,7 +242,7 @@ story.append(todo([
     "Decide: buy the DC1717B demo board or go straight to our own power board.",
     "Design the power board to HARDWARE_MAP.md: input protection and filter, LTC4417 with an 11.8 V input cutoff and 9.3 V pack thresholds, two BQ25798 chargers (10.5 kilohm PROG resistors), 11.8 V supervisor, regulator, 5 V peripheral supply, load switches, multiplexer, I/O expander, LED dimmer, fusing.",
     "Bench test: charge from the wall brick, a vehicle outlet and a solar charge controller, and check for noise on the QMX receiver.",
-    "Select the USB hub, amplifier and speaker, then order stage 2 parts.",
+    "Order the phase B power bench parts once phase A boots.",
     "Choose hinges, then order stage 3 parts.",
     "Design the case: base, lid, tray bay, sleds, bumpers with port covers, gasket grooves, antenna connectors, sling points, dock connector and inserts.",
     "Design the vehicle dock after the deck's underside is fixed.",
@@ -356,7 +355,7 @@ def footer(canvas, doc):
     canvas.saveState()
     canvas.setFont("Helvetica", 8)
     canvas.setFillColor(GREY)
-    canvas.drawString(50, 28, "TALARIA-8 MK I build sheet, rev 7")
+    canvas.drawString(50, 28, "TALARIA-8 MK I build sheet, rev 8")
     canvas.drawRightString(letter[0] - 50, 28, "Page %d" % doc.page)
     canvas.restoreState()
 

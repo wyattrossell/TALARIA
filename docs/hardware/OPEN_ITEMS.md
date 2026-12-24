@@ -35,7 +35,7 @@ Each item is meant to become a GitHub issue. Close it in the same commit that up
 
 | # | Item |
 |---|---|
-| 20 | I2C addresses taken from memory: TCA9548A 0x70, BQ40Z50 0x0B, TCA9535 0x20, PCA9633 0x62, DS3231 0x68 |
+| 20 | I2C addresses taken from memory. TCA9548A range confirmed and set to 0x73. Still to confirm: BQ40Z50 0x0B, TCA9535 0x20, PCA9633 0x62, DS3231 0x68 |
 | 21 | Which BQ25798 registers the watchdog resets, and its power-on watchdog period |
 | 22 | Read page 31 of the Q6A schematic by eye for the J10 pin order |
 
@@ -51,6 +51,14 @@ Each item is meant to become a GitHub issue. Close it in the same commit that up
 
 | # | Item |
 |---|---|
-| 26 | Address clash on bus A: the PCA9633 answers by default to its "LED all call" address, 0x70, which is also the TCA9548A's address. Confirm in the NXP datasheet; if so, strap the multiplexer to 0x73 (0x71, 0x72 and 0x74 are the dimmer's optional group addresses). |
+| 26 | **Resolved 24 Dec 2026: multiplexer moved to 0x73; all-call confirmed in the NXP datasheet.** Address clash on bus A: the PCA9633 answers by default to its "LED all call" address, 0x70, which is also the TCA9548A's address. Confirm in the NXP datasheet; if so, strap the multiplexer to 0x73 (0x71, 0x72 and 0x74 are the dimmer's optional group addresses). |
 | 27 | No Linux driver found yet for the on-board RTC (RS4C411). Keep the DS3231 option (C11) until the stock-image inventory settles it. |
-| 28 | RTL-SDR Blog V4 support in Debian 13's `rtl-sdr` package is unverified. Prefer the V3 or wait for the check. |
+| 28 | **Resolved 24 Dec 2026: Debian 13 carries `rtl-sdr` 2.0.2-2; V4 locked, V3 accepted; confirm with `rtl_test` on the bench.** RTL-SDR Blog V4 support in Debian 13's `rtl-sdr` package is unverified. Prefer the V3 or wait for the check. |
+
+## Added by the repo review, 24 December 2026
+
+| # | Item |
+|---|---|
+| 29 | OS documents out of step with the hardware map: the hardware table at the top of `DECISIONS.md` still lists a hub with switchable port power and an unconfirmed microphone input; R5 still routes LoRa and SDR power through the hub; `SPEC.md` section 16 and roadmap milestone 0 name a separate private `helios-os` repository while the work is in this one; roadmap milestone 8 still says the clock "stays within one second offline" with no time limit. |
+| 30 | Choose the backlight driver chip (candidate: Diodes AL8860, one per string) and check it against its datasheet. |
+| 31 | The on-board clock: a third-party port describes it to Linux as `st,m41t11` at i2c10 address 0x68 using the `rtc-ds1307` driver, untested. Try that in milestone 1 before relying on the DS3231. |

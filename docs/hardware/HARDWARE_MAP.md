@@ -1,6 +1,6 @@
 # TALARIA-8 MK I hardware map
 
-For the HELIOS OS team. Matches build sheet revision 7, 24 December 2026.
+For the HELIOS OS team. Matches build sheet revision 8, 24 December 2026. Part numbers and sources are in `BOM.md`.
 
 **Status of this map.** The Q6A pin functions come from Radxa's pin table. The *assignments* are proposals: no board has been built, and nothing here has been tested. Rows marked **TBC** depend on a vendor answer or a bench test listed in `HARDWARE_REVIEW.md`. Treat every address marked "from memory" as unconfirmed until the datasheet is checked.
 
@@ -83,10 +83,10 @@ These use no header pins. SoC GPIO numbers and voltage levels are **TBC** (Radxa
 
 | Address | Device | Interrupt | Notes |
 |---|---|---|---|
-| 0x70 | TCA9548A mux | - | Reset on pin 15. Address from memory. Set idle-disconnect so no channel stays selected. |
+| 0x73 | TCA9548A mux | - | Strapped A0 and A1 high. Moved from 0x70 because the PCA9633 answers on 0x70 at power-up (its all-call address; NXP datasheet 7.1.2). Address range 0x70 to 0x77 confirmed. Reset on pin 15. Set idle-disconnect so no channel stays selected. |
 | 0x20 | TCA9535 16-bit I/O expander | pin 13 | Address from memory. Pin list below. |
-| 0x62 | PCA9633 four-channel LED dimmer | - | Address from memory. Ch 0: red status light A. Ch 1: red status light B. Ch 2: keyboard backlight (through a transistor). Ch 3: backlight analog-dim trim. |
-| 0x68 | DS3231 clock (optional, review item C11) | - | Address from memory. |
+| 0x62 | PCA9633 four-channel LED dimmer | - | Own address from memory. Also answers on 0x70 until the driver turns all-call off; nothing else may sit at 0x70. Ch 0: red status light A. Ch 1: red status light B. Ch 2: keyboard backlight (through a transistor). Ch 3: backlight analog-dim trim. |
+| 0x68 | DS3231 clock (fitted on the prototype; review item C11) | - | Address from memory. |
 
 **Mux channels**
 
@@ -146,14 +146,14 @@ The Q6A has two USB controllers behind its sockets. The schematic text shows the
 | USB 3.1 Type-A (lower, host/OTG) | Deck's external USB-A socket, by a shielded extension | Q6A's own port switch | Also the EDL recovery port. Radios such as the QMX plug in here when not docked. |
 | USB 2.0 Type-A (upper, stacked) | Keyboard, CNKHTECH KH-SK59-197 | Always on | USB IDs TBC (CNKHTECH question C5). |
 | USB 2.0 Type-A (pair, port 1) | LoRa radio, RAK4631 | LORA_PWR_EN, pin 18 | USB serial device. In bootloader mode it appears as a UF2 mass-storage drive. |
-| USB 2.0 Type-A (pair, port 2) | Deck hub (four-port USB 2.0) | Fed from the 5 V peripheral rail | |
+| USB 2.0 Type-A (pair, port 2) | Deck hub (Adafruit CH334F four-port breakout) | Fed from the 5 V peripheral rail | |
 | Internal, on the Q6A's hub | Wi-Fi/Bluetooth module, FCU760K | WIFI_PWR_EN | Not a socket. |
 
 **Deck hub ports**
 
 | Hub port | Attached | Power control | Notes |
 |---|---|---|---|
-| 1 | SDR, RTL-SDR Blog V3 or V4 (RTL2832U) | SDR_PWR_EN, pin 19 | 250 to 280 mA when on. |
+| 1 | SDR, RTL-SDR Blog V4 (RTL2832U); V3 accepted | SDR_PWR_EN, pin 19 | 250 to 280 mA when on. |
 | 2 | Dock contacts (data only) | None: the dock powers its own devices | A radio left on the dock enumerates here. Its sound card must never become the default device. |
 | 3 | Spare, internal | - | |
 | 4 | Unused | - | |
