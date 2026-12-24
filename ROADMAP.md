@@ -1,6 +1,6 @@
 # HELIOS OS roadmap
 
-Draft for approval, 2026-12-24. Milestones are small and each ends with something that can be checked. Nothing here starts until the spec is approved and the hardware review agrees with it (D57 in [docs/DECISIONS.md](docs/DECISIONS.md)).
+Approved 2026-12-24. Milestones are small and each ends with something that can be checked. The hardware review is complete and agrees with the spec (D57 in [docs/DECISIONS.md](docs/DECISIONS.md)).
 
 **Needs** shows what a milestone depends on: *nothing* (can run today in CI and virtual machines), *Q6A* (the board and bench screen from stage 1 of the build sheet), or *power board* and other stage 2 hardware.
 
@@ -10,13 +10,13 @@ Every milestone from 3 onward reports measured idle and headless RAM against the
 
 | # | Milestone | Done when | Needs |
 |---|---|---|---|
-| H | Hardware review | The hardware session has answered [docs/HARDWARE_REVIEW_PROMPT.md](docs/HARDWARE_REVIEW_PROMPT.md); `docs/hardware/HARDWARE_MAP.md` exists; the spec is updated to match; the owner approves both | Owner |
+| H | Hardware review | The hardware session has answered [docs/hardware/HARDWARE_REVIEW_PROMPT.md](docs/hardware/HARDWARE_REVIEW_PROMPT.md); `docs/hardware/HARDWARE_MAP.md` exists; the spec is updated to match; the owner approves both | Owner |
 
 ## Version 1
 
 | # | Milestone | Done when | Needs |
 |---|---|---|---|
-| 0 | Repository and CI skeleton | Private `helios-os` repository exists with README, licence, folder layout and a CI job that builds the build container. ARM64 CI cost for a private repository is known. | nothing |
+| 0 | Repository and CI skeleton | The `TALARIA` repository has a README, licence, folder layout and a CI job that builds the build container on an ARM64 machine. | nothing |
 | 1 | Stock image and hardware inventory | The Q6A boots a stock Armbian Debian 13 image. An inventory report is saved: kernel version, loaded drivers, device tree, every bus and device, what works and what does not for display, touch, GPU, Wi-Fi, Bluetooth, audio, USB, NVMe, GPIO, I2C, serial; whether USB boot, suspend, hibernate and display colour adjustment work. | Q6A |
 | 2 | Hertzmes on ARM64 Debian 13 | The Hertzmes test suite and self-test pass in an arm64 Debian 13 container in CI, on Python 3.13 or a pinned 3.12, under XWayland and under native Wayland. Failures are reported to the Hertzmes repository. | nothing |
 | 3 | Generic ARM64 image | A reproducible image built in the container boots to a login prompt in a virtual machine. Headless RAM is measured. Two builds from the same inputs give the same checksum. | nothing |

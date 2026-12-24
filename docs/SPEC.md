@@ -1,6 +1,6 @@
 # HELIOS OS specification
 
-Version 0.2 (draft for approval), 2026-12-24. Updated to match [HARDWARE_MAP.md](hardware/HARDWARE_MAP.md), build sheet revision 7.
+Version 0.2 (approved 2026-12-24). Updated to match [HARDWARE_MAP.md](hardware/HARDWARE_MAP.md), build sheet revision 7.
 
 HELIOS OS is the operating system of the TALARIA-8 MK1 field computer. This document says what version 1 is. Each statement traces to a numbered decision (D), upstream fact (F), Hertzmes constraint (H) or hardware point (R) in [DECISIONS.md](DECISIONS.md). The visual identity is in [BRANDING.md](BRANDING.md).
 
@@ -205,7 +205,7 @@ Saved connections; SSH key creation, listing, renaming and deletion; one-step co
 
 ## 14. Updates (D33, D34)
 
-Releases are published in the project's GitHub repository as an image and a package repository. `helios-update` checks for a newer release at most once a day when online and raises a Signals notification. Installation uses apt. While the repository is private (D52), the checker needs an access token on the device; this is acceptable for a single owner and must be replaced by a public release channel before other users receive devices.
+Releases are published in the project's GitHub repository as an image and a package repository. `helios-update` checks for a newer release at most once a day when online and raises a Signals notification. Installation uses apt. The repository is public (D52), so the checker needs no credentials.
 
 ## 15. Installation and first boot
 
@@ -213,7 +213,7 @@ One image boots from USB and offers "Install to internal drive", naming the targ
 
 ## 16. Build, repository and testing
 
-- Repository: `helios-os`, private (D52).
+- Repository: `wyattrossell/TALARIA`, public (D52).
 - Builds run in a pinned container and are reproducible: package versions come from a dated Debian snapshot, and the same inputs must produce the same image checksum.
 - Layout:
 
@@ -247,7 +247,7 @@ docs/
 | 9 | Keyboard backlight control (R10) | No backlight tile | Vendor answer |
 | 10 | MeshCore settings backup and Linux clients (D35) | Backup step limited for MeshCore | Before the switcher milestone |
 | 11 | Long-press context menus in third-party programs | Some menus unreachable by touch | Desktop milestone |
-| 12 | ARM64 CI cost for a private repository (D52) | Slower emulated builds | Milestone 0 |
+| 12 | ARM64 CI machines (resolved: free for a public repository, D52) | | Milestone 0 |
 | 13 | Trademark status of HELIOS and TALARIA (D46) | Rename before publishing | Owner |
 | 14 | I2C address clash between the multiplexer and the dimmer's all-call address (X1) | Power bus misbehaves | Hardware: move the multiplexer to 0x73 |
 | 15 | Linux driver for the on-board clock chip | Fit the optional DS3231 | Milestone 1 |

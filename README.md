@@ -25,13 +25,25 @@ HELIOS OS is a custom Linux distribution based on Debian 13 and a mainline kerne
 | `ROADMAP.md` | OS milestones, in order |
 | `docs/DECISIONS.md` | Every OS design decision, with its reason and source |
 | `docs/BRANDING.md` | Visual identity: palette, logo, terminology, touch rules |
-| `docs/HARDWARE_REVIEW_PROMPT.md` | What the OS needs from the hardware design |
-| `HERTZMES_OS_REQUIREMENTS.md` | What Hertzmes needs from the OS |
-| `docs/reference/` | Palette and logo concept images |
+| `docs/HERTZMES_OS_REQUIREMENTS.md` | What Hertzmes needs from the OS |
+| `docs/hardware/HARDWARE_REVIEW_PROMPT.md` | What the OS needs from the hardware design |
+| `docs/reference/` | Palette and logo concept images, and the original project brief |
+
+## Layout
+
+| Folder | Contents |
+|---|---|
+| `docs/` | Specification, decisions, branding; `hardware/` for the hardware side; `reference/` for source material |
+| `boards/` | Everything specific to one board, one folder each |
+| `rootfs/` | Package lists and system configuration shared by all boards |
+| `components/` | The `helios-*` programs |
+| `assets/` | Branding, icons, themes |
+| `build/` | The build container; see `build/README.md` |
+| `tests/` | Virtual machine tests and the hardware checklist |
 
 ## Status
 
-Design stage. No hardware has been built or tested, and no OS build code exists yet. Pin assignments in the hardware map are proposals. The OS specification and roadmap are drafts awaiting approval.
+No hardware has been built or tested; pin assignments in the hardware map are proposals. The OS specification and roadmap were approved on 2026-12-24 and construction has started at milestone 0 (repository and CI).
 
 ## Licence
 

@@ -3,7 +3,7 @@
 Every design decision for the OS is recorded here during the Phase 1 interview.
 Status values: **Decided**, **Proposed** (recommended, awaiting answer), **Open**.
 
-Reference documents: the build sheet (rev 7) and `HARDWARE_MAP.md`, `HARDWARE_REVIEW.md` and `OPEN_ITEMS.md` under `docs/hardware/`, and `HERTZMES_OS_REQUIREMENTS.md` (Hertzmes 0.2.0).
+Reference documents: the build sheet (rev 7) and `HARDWARE_MAP.md`, `HARDWARE_REVIEW.md` and `OPEN_ITEMS.md` under `docs/hardware/`, and `docs/HERTZMES_OS_REQUIREMENTS.md` (Hertzmes 0.2.0).
 
 ## Given by the project brief and build sheet (fixed)
 
@@ -141,7 +141,7 @@ These need an answer from the hardware side while the power board is still on pa
 | D49 | Licence | This project's own code is GPLv3. Each release publishes source for every GPL component. | Matches Hertzmes. Proposed in rounds 7 and 8 with no objection. | Decided |
 | D50 | Firmware redistribution | Qualcomm firmware ships from linux-firmware. AIC8800 firmware ships in the image only if its terms allow; otherwise it is fetched at first boot. | AIC8800 terms **not yet verified**. | Decided |
 | D51 | Themes | Three built-in variants from one palette: Standard (dark), Daylight (light, high contrast, for direct sun) and Night (red). Themes are packaged as theme packs: a folder or archive with a manifest, a colour definition, and optional wallpaper, icons and window frames. Users can install, export and share packs from Configuration; the owner will add more later. Packs contain data only, never programs or scripts. | Owner's decision. Data-only packs can be shared without becoming a way to run untrusted code. | Decided |
-| D52 | Repository | `TALARIA` under the `wyattrossell` GitHub account (https://github.com/wyattrossell/TALARIA; changed from `helios-os` on the owner's instruction), **private** for now. Commits use the owner's GitHub no-reply address before the first push. | Owner's decision. Cost note: ARM64 build machines are free only for public repositories; a private repository uses paid or quota minutes, or slower emulated builds (terms **not yet verified**). | Decided |
+| D52 | Repository | `TALARIA` under the `wyattrossell` GitHub account (https://github.com/wyattrossell/TALARIA), **public**. It holds both the hardware documents and the OS. | Owner's decision when pushing, replacing the earlier `helios-os` private plan. A public repository gets free ARM64 CI machines and needs no token for the update checker. | Decided |
 | D53 | Testing | Every change builds the image in a container, boots it in an ARM64 virtual machine, and checks that the desktop starts, Hertzmes passes its self-test, and RAM is inside the budgets (D11). Before each release a checklist script runs on the real board and saves a report on display, touch, each radio, audio, GPS, charging and battery readout. No release ships on CI alone. | The virtual machine cannot test hardware. | Decided |
 | D54 | Wi-Fi and Bluetooth panels | A "Connections" panel for Wi-Fi and a matching Bluetooth pairing panel, both opened from the quick-toggle tiles. | Proposed in round 8 with no objection. | Decided |
 | D55 | Location service | Programs get location from gpsd, only while the GPS toggle is on. | Proposed in round 8 with no objection. | Decided |
@@ -151,8 +151,8 @@ These need an answer from the hardware side while the power board is still on pa
 | D59 | Power bus layout | Amends D9. Multiplexer channel 0: internal pack charger and gauge. Channel 1: swap tray charger, which stays on the power board. Channel 2: swap tray gauge, on the sled. `TRAY_PRESENT_N` (header pin 27) tells the kernel's smart-battery driver whether the tray gauge is there. | Hardware map, revision 7. | Decided |
 | D60 | Wi-Fi and Bluetooth power | Each toggle blocks its own radio. The module's supply (`WIFI_PWR_EN`) is cut only when both are off, because they share one module. | Hardware map: one supply switch for the module; its GPIO number is still to be confirmed by Radxa. | Decided |
 | D61 | Lighting | Keyboard backlight and the two red status lights are driven by a PCA9633 dimmer and appear to the OS as ordinary LEDs. Night mode dims the status lights. Keyboard backlight control still depends on CNKHTECH allowing a separate LED supply (R10). | Hardware map, revision 7. | Decided |
-| D62 | Charger watchdog policy | While the OS runs, the charger watchdog stays on and `helios-energy` feeds it, so a hung system falls back to the safe 1 A defaults. On a clean shutdown the OS writes the selected charge profile and turns the watchdog off, so the packs charge at the chosen rate with the computer off. | Without this, charging with the computer off would always be limited to 1 A per pack. The 11.8 V hardware inhibit protects the source in either case. | Proposed |
-| D63 | Charge profile selection | Vehicle dock or desk dock detected: Full. No dock: the profile the user last chose, shown on the Energy tile. | The dock ID contacts are the only hardware hint; wall, vehicle cable and solar cannot be told apart on the deck's own input. | Proposed |
+| D62 | Charger watchdog policy | While the OS runs, the charger watchdog stays on and `helios-energy` feeds it, so a hung system falls back to the safe 1 A defaults. On a clean shutdown the OS writes the selected charge profile and turns the watchdog off, so the packs charge at the chosen rate with the computer off. | Without this, charging with the computer off would always be limited to 1 A per pack. The 11.8 V hardware inhibit protects the source in either case. | Decided |
+| D63 | Charge profile selection | Vehicle dock or desk dock detected: Full. No dock: the profile the user last chose, shown on the Energy tile. | The dock ID contacts are the only hardware hint; wall, vehicle cable and solar cannot be told apart on the deck's own input. | Decided |
 
 ## Hardware review
 
@@ -191,3 +191,7 @@ These do not block the milestones that need no hardware.
 - CNKHTECH: backlight supply, key layout, USB IDs.
 - Bench: GPS baud rate and backup pin, 3.3 V header current limit, on-board hub port order.
 - The full list is kept in `docs/hardware/OPEN_ITEMS.md`.
+
+## Approval
+
+The owner approved `docs/SPEC.md` and `ROADMAP.md` on 2026-12-24 and authorised milestone 0.
