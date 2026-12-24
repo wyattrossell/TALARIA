@@ -148,9 +148,47 @@ These need an answer from the hardware side while the power board is still on pa
 | D55 | Location service | Programs get location from gpsd, only while the GPS toggle is on. | Proposed in round 8 with no objection. | Decided |
 | D56 | Thermal | The CPU slows before the chip reaches about 85 °C, with a Signals warning. Real limits are set after measuring in the sealed case. | Proposed in round 8 with no objection. | Decided |
 | D57 | Hardware agreement | Before OS construction starts, the hardware plan is checked against these decisions in a separate hardware review, and both sides are brought into agreement. | Owner's instruction, round 8. | Decided |
+| D58 | Lid | Supersedes D24. A Hall-effect lid switch is now in the hardware (header pin 26). Closing the lid turns the screen and touch off; the computer keeps running. | Hardware map, revision 7. | Decided |
+| D59 | Power bus layout | Amends D9. Multiplexer channel 0: internal pack charger and gauge. Channel 1: swap tray charger, which stays on the power board. Channel 2: swap tray gauge, on the sled. `TRAY_PRESENT_N` (header pin 27) tells the kernel's smart-battery driver whether the tray gauge is there. | Hardware map, revision 7. | Decided |
+| D60 | Wi-Fi and Bluetooth power | Each toggle blocks its own radio. The module's supply (`WIFI_PWR_EN`) is cut only when both are off, because they share one module. | Hardware map: one supply switch for the module; its GPIO number is still to be confirmed by Radxa. | Decided |
+| D61 | Lighting | Keyboard backlight and the two red status lights are driven by a PCA9633 dimmer and appear to the OS as ordinary LEDs. Night mode dims the status lights. Keyboard backlight control still depends on CNKHTECH allowing a separate LED supply (R10). | Hardware map, revision 7. | Decided |
+| D62 | Charger watchdog policy | While the OS runs, the charger watchdog stays on and `helios-energy` feeds it, so a hung system falls back to the safe 1 A defaults. On a clean shutdown the OS writes the selected charge profile and turns the watchdog off, so the packs charge at the chosen rate with the computer off. | Without this, charging with the computer off would always be limited to 1 A per pack. The 11.8 V hardware inhibit protects the source in either case. | Proposed |
+| D63 | Charge profile selection | Vehicle dock or desk dock detected: Full. No dock: the profile the user last chose, shown on the Energy tile. | The dock ID contacts are the only hardware hint; wall, vehicle cable and solar cannot be told apart on the deck's own input. | Proposed |
 
-## Awaiting an answer
+## Hardware review
 
-- R10: ask CNKHTECH whether the KH-SK59-197 backlight can be set from the host over USB, or whether its LED supply can be wired separately so the power board can switch and dim it. Otherwise only the keyboard's own key can control it.
+`HARDWARE_MAP.md` (build sheet revision 7) was checked against these decisions on 2026-12-24. The pin, I2C, USB and power maps support every version 1 feature. Assignments are proposals on paper; nothing is built or tested.
 
-- R4 and R5: a GPIO-controlled load switch chip each for GPS, LoRa and SDR on the power board (recommended), so the software toggles cut power for certain.
+### Kernel support for the chosen parts
+
+From memory of the kernel source; each is to be confirmed against the pinned kernel in milestone 5.
+
+| Part | Linux driver | Note |
+|---|---|---|
+| TCA9548A multiplexer | `i2c-mux-pca954x` | Supports a reset line and idle-disconnect, both used here. |
+| TCA9535 I/O expander | `gpio-pca953x` | Interrupt-capable. |
+| PCA9633 dimmer | `leds-pca963x` | |
+| BQ40Z50-R2 gauge | `sbs-battery` | Has a battery-detect GPIO option that fits `TRAY_PRESENT_N`. |
+| BQ25798 charger | none (F9) | Driven by `helios-energy` over I2C. |
+| ILI2130 touch controller | `ilitek_ts_i2c` | Winstar says "or equivalent": confirm the chip. |
+| GPS pulse per second | `pps-gpio` | |
+| Hall lid switch | `gpio-keys` | |
+| DS3231 clock (optional) | `rtc-ds1307` | |
+| On-board clock RS4C411 | **unknown** | No driver found yet. Keep the DS3231 option until this is settled in milestone 1. |
+
+### Problems found
+
+| # | Problem | Proposed fix |
+|---|---|---|
+| X1 | **I2C address clash on bus A.** The PCA9633 dimmer answers by default to an "all call" address, 0x70, as well as its own 0x62. The multiplexer is also at 0x70, so every channel-select write would also be taken by the dimmer as a command. From memory of the NXP datasheet: confirm there. | Strap the multiplexer to 0x73. Avoid 0x71, 0x72 and 0x74, which are the dimmer's optional group addresses. |
+| X2 | RTL-SDR Blog V4 uses a different tuner from the V3 and needs newer driver software. Whether Debian 13's `rtl-sdr` package supports it is **not yet verified**. | Choose the V3, or wait for verification before buying a V4. |
+
+### Still open on the hardware side
+
+These do not block the milestones that need no hardware.
+
+- Radxa: GPIO numbers and levels on the display connector, `WIFI_PWR_EN` GPIO, power-off behaviour (whether `PWR_KILL` is needed), display-connector lane order.
+- Winstar: driver chip and start-up sequence, touch controller chip and address.
+- CNKHTECH: backlight supply, key layout, USB IDs.
+- Bench: GPS baud rate and backup pin, 3.3 V header current limit, on-board hub port order.
+- `HARDWARE_REVIEW.md` and build sheet revision 7 are referenced by the map but are not in this repository.
