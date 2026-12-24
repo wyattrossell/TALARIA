@@ -41,6 +41,7 @@ Checked 2026-12-24. Each item lists how far it was verified.
 | F7 | Radxa's officially supported systems are Qualcomm Linux (Yocto) and Android 14. | [Radxa docs](https://docs.radxa.com/en/dragon/q6a) | Verified |
 | F8 | Current PySide6-Essentials aarch64 wheels (6.10, 6.11) are tagged `manylinux_2_39`: they need glibc 2.39 or newer. Debian 12 (glibc 2.36) cannot install them; Debian 13 (glibc 2.41) can. | [PyPI](https://pypi.org/project/PySide6-Essentials), [Qt download mirror](https://download.qt.io/official_releases/QtForPython/pyside6-essentials/pyside6_essentials-6.11.1-cp310-abi3-manylinux_2_39_aarch64.whl.mirrorlist) | Wheel tag verified; install on Python 3.13 **not yet tried** |
 | F9 | The BQ25798 has no mainline Linux driver. A driver for its sibling, the BQ25792, was in review in mid 2026 (v7, partly applied). | [patchew v7](https://patchew.org/linux/20260603-bq25792-v7-0-d487bed276d0@flipper.net/), [TI E2E](https://e2e.ti.com/support/power-management-group/power-management/f/power-management-forum/1510424/bq25798-inquiry-about-available-driver-support-for-bq25798) | Verified as of mid 2026; later merge not checked |
+| F10 | The Winstar WF80GSYAUMNG0 is an 8 inch IPS panel, 800x1280, 900 nits typical, 4-lane MIPI DSI, driver IC "ILI9881C or equivalent", 5-point capacitive touch over I2C. Mainline Linux has an ILI9881C panel driver that takes per-panel start-up tables. | [Winstar product page](https://www.winstar.com.tw/products/tft-lcd/ips-tft/8-inch-touchscreen-display.html), [datasheet](https://www.winstar.com.tw/d/489/WF80GSYAUMNG0.pdf) | Specs verified from product page; **touch controller IC, start-up sequence and connector pinout not read** (datasheet text did not extract) |
 
 ### Not yet verified
 
@@ -75,9 +76,12 @@ These need an answer from the hardware side while the power board is still on pa
 
 | # | Point | Why it matters |
 |---|---|---|
-| R1 | The BQ25798 is a charger, not a fuel gauge. It measures voltage and current but does not count charge. | Battery percentage from voltage alone is rough for lithium-ion, worst in the middle of the range and under load. A gauge chip per pack gives a trustworthy percentage and time remaining. |
-| R2 | All BQ25798 chips answer at the same fixed I2C address (to be confirmed in the datasheet). | Two chargers cannot share one I2C bus without a multiplexer or separate buses. |
-| R3 | The swap tray's charger sits on a removable sled. | The OS must handle that I2C device appearing and disappearing while running. |
+| R1 | The BQ25798 is a charger, not a fuel gauge. | **Resolved by D9:** a BQ40Z50-R2 gauge on each pack. |
+| R2 | Every BQ25798 answers at the fixed I2C address 0x6B (confirmed by the owner). | **Resolved by D9:** one multiplexer branch per pack. |
+| R3 | The swap tray's gauge sits on a removable sled. | **Resolved by D9:** the OS treats a missing gauge on the tray branch as "tray removed", not as a fault. |
+| R6 | The Winstar panel needs a carrier or adapter between its flex cable and the Q6A's DSI connector, a backlight LED driver with PWM dimming for a 900-nit backlight, and its touch controller on an I2C bus with interrupt and reset lines. | The OS needs each of these described in the device tree. The touch controller IC must be known before a driver can be chosen. |
+| R7 | The datasheet says "ILI9881C or equivalent". | Winstar may change the driver IC between production lots; a different IC needs a different start-up table or driver. Ask Winstar to confirm the IC and supply the start-up sequence for the lot you buy. |
+| R8 | The MAX-M10S has a pulse-per-second (PPS) output. | Wiring PPS to a GPIO lets the clock be set to well under a millisecond; without it, serial timing alone gives tens of milliseconds, which is still inside FT8's 1 second need. |
 | R4 | "Fully off" for GPS needs a switch. | The MAX-M10S on serial pins stays powered unless a load switch on a GPIO cuts its supply. |
 | R5 | LoRa and SDR power go through the switchable USB hub. | The hub must support per-port power switching that really cuts VBUS; many hubs claim it and do not. |
 
@@ -89,8 +93,10 @@ These need an answer from the hardware side while the power board is still on pa
 | D2 | Users | The owner is the main user: field operations and radio integration. Other, non-technical users follow, so the system must be usable without training. | Owner's answer, round 1. | Decided |
 | D3 | Base system | Debian 13 (trixie), arm64, built with our own image tooling. Armbian is a reference for board support, not the base. | glibc 2.41 satisfies the PySide6 wheel (H1, F8). Largest package set, including Hamlib, rtl-sdr, Direwolf, FEX and Wine. Security updates come from Debian. Armbian already proves Debian 13 boots on this board (F4). | Decided |
 | D4 | Hardware status | No parts in hand; parts selected and case CAD started. Early milestones run in emulation and CI. | Owner's answer, round 1. | Decided |
-| D5 | Main application | Hertzmes is preinstalled, packaged by the OS and tested in CI on arm64. | It is the purpose of the device. | Proposed |
-| D6 | Version 1 definition of done | | | Open |
-| D7 | Kernel and boot chain | | | Open |
-| D8 | Final screen interface | | | Open |
-| D9 | Battery gauge | | | Open |
+| D5 | Main application | Hertzmes is preinstalled, packaged by the OS and tested in CI on arm64. | It is the purpose of the device. | Decided |
+| D6 | Version 1 definition of done | A flashable image that boots to a touch desktop with Hertzmes working with the QMX, plus Wi-Fi, Bluetooth, audio, GPS, battery readout, radio toggles, night mode and the LoRa firmware switcher. Deferred to later versions: x86 emulation, A/B updates, other boards. | Each deferred item is a project of its own and none blocks daily use. | Decided |
+| D6a | Ham software set | Ship Hertzmes and its helpers only (`rigctld`, `rtl_tcp`, an ARDOP modem). WSJT-X, fldigi, JS8Call, Pat and Direwolf are installable but not preinstalled. | Hertzmes already covers those modes; duplicates cost storage and confuse new users. | Decided |
+| D7 | Kernel | A pinned mainline kernel built by this project, with a short patch list. The AIC8800 Wi-Fi and Bluetooth driver is compiled into the same kernel package, not built on the device. Fallback: Radxa's vendor kernel for a release if mainline blocks a required part. | Building the driver with the kernel prevents Wi-Fi disappearing after a kernel update (F5). | Decided |
+| D7a | Boot chain | Radxa's UEFI firmware, then systemd-boot. | UEFI is the supported boot path on this board (F4); systemd-boot is small and supports boot counting for later rollback. | Decided |
+| D8 | Final screen | Winstar WF80GSYAUMNG0 (F10), a bare DSI panel, driven through the mainline ILI9881C driver with a start-up table added for this panel. The Radxa Display 8 HD stays as the bench screen. | Owner's choice. The driver IC already has mainline support, so the work is a table and a device tree, not a new driver. Open hardware points: R6, R7. | Decided |
+| D9 | Battery gauge and power bus | Each pack carries a TI BQ40Z50-R2 (gauge, protection, balancing; replaces the separate BMS), read over SMBus by the standard `sbs-battery` driver. Each pack's BQ25798 and gauge share one branch of a TCA9548A-class I2C multiplexer on the power board. A missing gauge on the tray branch means the tray is out. | Owner's design. The gauge travels with the sled, so a swapped pack reports its own charge. | Decided |
