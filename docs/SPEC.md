@@ -1,10 +1,10 @@
 # HELIOS OS specification
 
-Version 0.1 (draft for approval), 2026-12-24.
+Version 0.2 (draft for approval), 2026-12-24. Updated to match [HARDWARE_MAP.md](../HARDWARE_MAP.md), build sheet revision 7.
 
 HELIOS OS is the operating system of the TALARIA-8 MK1 field computer. This document says what version 1 is. Each statement traces to a numbered decision (D), upstream fact (F), Hertzmes constraint (H) or hardware point (R) in [DECISIONS.md](DECISIONS.md). The visual identity is in [BRANDING.md](BRANDING.md).
 
-**Status of this draft.** No hardware exists yet. Everything about the Q6A, its Wi-Fi module, the Winstar panel and the power board is taken from documentation, not measurement. Section 17 lists what is unverified. The hardware plan is being checked against this spec separately (D57); pin, bus and address details will be filled in from that review.
+**Status of this draft.** No hardware exists yet. Everything about the Q6A, its Wi-Fi module, the Winstar panel and the power board is taken from documentation, not measurement. Section 17 lists what is unverified. The hardware plan has been checked against this spec (D57). Pins, buses, addresses and rails are in HARDWARE_MAP.md and are not repeated here; that file is the source for the device tree.
 
 ## 1. Purpose and users
 
@@ -153,18 +153,18 @@ Other ham programs (WSJT-X, fldigi, JS8Call, Pat, Direwolf) are installable, not
 
 | Radio | "On" | "Off" | Depends on |
 |---|---|---|---|
-| Wi-Fi | Driver loaded, radio unblocked | Radio blocked, driver unloaded, module unpowered if it has an enable pin | Module enable pin: unverified |
-| Bluetooth | As Wi-Fi | As Wi-Fi | Same module |
-| GPS | Supply on, gpsd started | gpsd stopped, supply cut | Load switch on a GPIO (R4) |
-| LoRa | Supply on, client started | Client stopped, supply cut | Load switch or verified hub port power (R5) |
-| SDR | Supply on, `rtl_tcp` started | `rtl_tcp` stopped, supply cut | As LoRa |
+| Wi-Fi | Radio unblocked | Radio blocked; module supply cut when Bluetooth is also off (D60) | `WIFI_PWR_EN`; GPIO number to be confirmed |
+| Bluetooth | Radio unblocked | Radio blocked; module supply cut when Wi-Fi is also off | Same module |
+| GPS | Supply on, gpsd started | gpsd stopped, supply cut | `GPS_PWR_EN` load switch |
+| LoRa | Supply on, client started | Client stopped, supply cut | `LORA_PWR_EN` load switch |
+| SDR | Supply on, `rtl_tcp` started | `rtl_tcp` stopped, supply cut | `SDR_PWR_EN` load switch |
 
 Where the hardware cannot cut power, the tile says "standby" instead of "off". The switches for each board are listed in its hardware description file, so the same tiles work on other boards (D42).
 
 ### LoRa firmware switcher (D35)
 
 1. Read the current firmware type and back up its settings to the data partition.
-2. Put the module into its bootloader, show the exact target and firmware file, and ask for confirmation.
+2. Put the module into its bootloader, show the exact target and firmware file, and ask for confirmation. If the running firmware does not respond, the `LORA_RESET` line forces the bootloader.
 3. Copy the firmware and verify the module restarts with it.
 4. Install and start the matching client; offer to restore a previous backup for that firmware.
 
@@ -176,14 +176,15 @@ gpsd owns the GPS port (D17). chrony takes time from gpsd, from the PPS signal i
 
 ## 12. Power
 
-- Battery data: one BQ40Z50-R2 per pack through the kernel's `sbs-battery` driver, behind an I2C multiplexer (D9). The panel shows each pack's percentage, time remaining, and which source is powering the computer. A missing tray is shown as "tray removed".
-- Charging: `helios-energy` writes the BQ25798 settings directly over I2C, since there is no kernel driver (F9). Profiles: Full (wall, vehicle) and Solar (low rate). The service keeps the charger's watchdog fed; if the service stops, the charger falls back to its hardware defaults, which the power board must make safe.
+- Battery data: one BQ40Z50-R2 per pack through the kernel's `sbs-battery` driver, behind an I2C multiplexer (D9, D59). The tray-present signal tells the OS at once when the tray is pulled. The power source in use comes from the LTC4417 status lines. The panel shows each pack's percentage, time remaining, and which source is powering the computer. A missing tray is shown as "tray removed".
+- Charging: `helios-energy` writes the BQ25798 settings directly over I2C, since there is no kernel driver (F9). Profiles: Full (wall, vehicle) and Solar (low rate). The service keeps the charger's watchdog fed; if the service stops, the charger falls back to its hardware defaults (12.6 V, 1 A). On a clean shutdown the selected profile is left in place with the watchdog off, so charging continues at that rate while the computer is off (D62). A detected dock selects Full; otherwise the user's last choice applies (D63). Charging below an 11.8 V source is blocked in hardware.
 - Input power, charge state and faults are read from the charger and shown in the Energy page.
 - Low battery: warnings at set levels, then a clean shutdown before the hardware cutoff.
 - Timers (D22): separate settings for battery and external power for screen off, sleep, hibernate and power down. Sleep and hibernate are offered only after passing on the real board. Programs can hold the system awake while operating.
 - Profiles (D23): performance, balanced, saver.
 - Thermal (D56): throttle before 85 °C with a warning.
-- Lid (D24): no sensor; screen off by timer or power button.
+- Lid (D58): closing the lid turns the screen and touch off; the computer keeps running.
+- Lighting (D61): keyboard backlight and red status lights are dimmable LEDs; night mode dims the status lights.
 
 ## 13. Storage and security
 
@@ -239,7 +240,7 @@ docs/
 | 2 | Suspend and hibernate on the Q6A | Timers offer only screen off and power down | Milestone 1 |
 | 3 | Winstar driver chip, start-up sequence, touch controller (F10, R6, R7) | No picture or no touch on the final screen | Vendor answers, hardware review |
 | 4 | Red-shift through the Qualcomm display driver | Night mode limited to dimming and the red theme | Milestone 1 |
-| 5 | Full power-down of the AIC8800 module | Wi-Fi and Bluetooth "off" means blocked, not unpowered | Hardware review |
+| 5 | GPIO number for the Wi-Fi module supply switch | Wi-Fi and Bluetooth "off" means blocked, not unpowered | Radxa answer |
 | 6 | AIC8800 firmware redistribution terms (D50) | Firmware fetched at first boot; no Wi-Fi offline until then | Before first release |
 | 7 | PySide6 wheel on Python 3.13; Hertzmes on arm64 and on Wayland (F8, H2, H3) | Pin Python 3.12, or run Hertzmes under XWayland | Milestone 2 |
 | 8 | Q6A boot from USB (D40) | Image written to NVMe from another computer | Milestone 1 |
@@ -248,4 +249,7 @@ docs/
 | 11 | Long-press context menus in third-party programs | Some menus unreachable by touch | Desktop milestone |
 | 12 | ARM64 CI cost for a private repository (D52) | Slower emulated builds | Milestone 0 |
 | 13 | Trademark status of HELIOS and TALARIA (D46) | Rename before publishing | Owner |
-| 14 | Q6A microphone input on the audio jack | USB audio board needed | Hardware review |
+| 14 | I2C address clash between the multiplexer and the dimmer's all-call address (X1) | Power bus misbehaves | Hardware: move the multiplexer to 0x73 |
+| 15 | Linux driver for the on-board clock chip | Fit the optional DS3231 | Milestone 1 |
+| 16 | RTL-SDR Blog V4 support in Debian 13 (X2) | Use the V3 | Before buying the SDR |
+| 17 | Power-off behaviour of the Q6A with 12 V always present | "Shut down" leaves the board in standby, or it restarts | Radxa answer; `PWR_KILL` circuit if needed |
