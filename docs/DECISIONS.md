@@ -3,8 +3,7 @@
 Every design decision for the OS is recorded here during the Phase 1 interview.
 Status values: **Decided**, **Proposed** (recommended, awaiting answer), **Open**.
 
-Reference documents in the repository root:
-`TALARIA-8 MK I Build Sheet.pdf` (rev 4, 2026-12-24) and `HERTZMES_OS_REQUIREMENTS.md` (Hertzmes 0.2.0).
+Reference documents: `docs/reference/TALARIA-8 MK I Build Sheet.pdf` (rev 4, 2026-12-24), `HARDWARE_MAP.md` (build sheet rev 7) and `HERTZMES_OS_REQUIREMENTS.md` (Hertzmes 0.2.0).
 
 ## Given by the project brief and build sheet (fixed)
 
@@ -142,7 +141,7 @@ These need an answer from the hardware side while the power board is still on pa
 | D49 | Licence | This project's own code is GPLv3. Each release publishes source for every GPL component. | Matches Hertzmes. Proposed in rounds 7 and 8 with no objection. | Decided |
 | D50 | Firmware redistribution | Qualcomm firmware ships from linux-firmware. AIC8800 firmware ships in the image only if its terms allow; otherwise it is fetched at first boot. | AIC8800 terms **not yet verified**. | Decided |
 | D51 | Themes | Three built-in variants from one palette: Standard (dark), Daylight (light, high contrast, for direct sun) and Night (red). Themes are packaged as theme packs: a folder or archive with a manifest, a colour definition, and optional wallpaper, icons and window frames. Users can install, export and share packs from Configuration; the owner will add more later. Packs contain data only, never programs or scripts. | Owner's decision. Data-only packs can be shared without becoming a way to run untrusted code. | Decided |
-| D52 | Repository | `helios-os` under the `wyattrossell` GitHub account, **private** for now. Commits use the owner's GitHub no-reply address before the first push. | Owner's decision. Cost note: ARM64 build machines are free only for public repositories; a private repository uses paid or quota minutes, or slower emulated builds (terms **not yet verified**). | Decided |
+| D52 | Repository | `TALARIA` under the `wyattrossell` GitHub account (https://github.com/wyattrossell/TALARIA; changed from `helios-os` on the owner's instruction), **private** for now. Commits use the owner's GitHub no-reply address before the first push. | Owner's decision. Cost note: ARM64 build machines are free only for public repositories; a private repository uses paid or quota minutes, or slower emulated builds (terms **not yet verified**). | Decided |
 | D53 | Testing | Every change builds the image in a container, boots it in an ARM64 virtual machine, and checks that the desktop starts, Hertzmes passes its self-test, and RAM is inside the budgets (D11). Before each release a checklist script runs on the real board and saves a report on display, touch, each radio, audio, GPS, charging and battery readout. No release ships on CI alone. | The virtual machine cannot test hardware. | Decided |
 | D54 | Wi-Fi and Bluetooth panels | A "Connections" panel for Wi-Fi and a matching Bluetooth pairing panel, both opened from the quick-toggle tiles. | Proposed in round 8 with no objection. | Decided |
 | D55 | Location service | Programs get location from gpsd, only while the GPS toggle is on. | Proposed in round 8 with no objection. | Decided |
