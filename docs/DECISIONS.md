@@ -116,3 +116,14 @@ These need an answer from the hardware side while the power board is still on pa
 | D23 | Power profiles | Performance, balanced and saver, selectable from the panel; each sets CPU speed limits and screen brightness. | Simple control over runtime. | Decided |
 | D24 | Lid | No lid sensor in the current hardware. The screen turns off by timer or power button. | Owner's answer. Adding a Hall-effect sensor later needs only a device tree change (R9). | Decided |
 | D25 | Radio power control | Software toggles only; no physical switches on the case. Wi-Fi and Bluetooth: radio blocked and driver unloaded. GPS, LoRa and SDR: see R4 and R5 for how the toggle reaches the hardware. | Owner's requirement. | Decided |
+| D26 | Terminal | foot terminal emulator, bash, tmux, and git, vim, nano, htop, ripgrep, fzf and curl. apt is the package manager. | foot is the lightest full Wayland terminal; bash is what Debian documentation assumes. | Decided |
+| D27 | Browser | The first-boot wizard asks the user to choose Firefox ESR or Chromium. Both are carried in the image so the choice works with no network; the one not chosen is removed to free space and can be installed later. | Owner's decision. A field device may be set up offline. | Decided |
+| D28 | Application sources | Debian apt as the main source, behind a graphical app store. Flatpak is supported but not preinstalled. | Flatpak runtimes cost 1 GB or more of storage. | Decided |
+| D29 | Default apps | File manager, text editor, image viewer, PDF viewer, media player, calculator, archive tool, the chosen browser, Hertzmes, and the mesh client for the active LoRa firmware. No office suite. | Small set covering ordinary use. | Decided |
+| D30 | Firewall | Incoming blocked, outgoing allowed (nftables). A settings switch opens the Hertzmes mail ports (8772, 8774) to the local network. | Safe default for a device that joins unknown networks. | Decided |
+| D31 | Security updates | Debian security updates install automatically, only on external power with a network connection. | Never spends battery or a metered field link. | Decided |
+| D32 | Remote access tool | A graphical "Remote Connections" tool written for this project: saved connections; create, list, rename and delete SSH keys; copy a key to a remote host; open a terminal session; open a two-pane file transfer view over SFTP (the WinSCP role); and a switch for this device's own SSH server with its list of allowed keys. SSH server is off by default. | Owner's request. No existing Linux program combines key management with WinSCP-style transfer in a touch-friendly form; the nearest (FileZilla, Seahorse) are separate and not built for touch. The tool wraps OpenSSH, so the security-critical parts are not rewritten. | Decided |
+
+## Awaiting an answer
+
+- R4 and R5: a GPIO-controlled load switch chip each for GPS, LoRa and SDR on the power board (recommended), so the software toggles cut power for certain.
