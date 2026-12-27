@@ -26,6 +26,18 @@ HELIOS takes its imagery from the Greek sun god: the sun and its rays, celestial
 
 Warnings and errors use muted amber or red. No heavy gradients, bright backgrounds or decoration. The interface must be readable outdoors and comfortable at night.
 
+## Default artwork (D64)
+
+`assets/backgrounds/helios-os-default.png`, supplied by the owner on 2026-12-27: a rising sun with rays over a horizon, above the HELIOS OS wordmark, "Field Operating System" and the tagline, white on black, 1066x724 pixels.
+
+- Default desktop background on a fresh install.
+- Idle-screen ("screen saver") artwork.
+- Standard artwork wherever the full emblem is needed.
+
+Rules: centred on a black background and scaled to fit, never stretched or cropped. The file is about 3:2 and the screen is 16:10, so narrow black bands remain at the left and right; they merge with the black of the artwork. The file is slightly smaller than the 1280x800 screen, so it is enlarged about 10 % until a larger or vector master exists. In the Night theme the white is drawn in red.
+
+Open: whether this emblem replaces the SOLAR SIGNAL logo below or is used beside it. A vector (SVG) master is wanted so the artwork stays sharp at any size and can be recoloured per theme.
+
 ## Logo: SOLAR SIGNAL (concept 04)
 
 A stylised geometric sun combined with radio waves, antenna geometry and subtle Greek design. It must read as both solar energy and wireless communication, use HELIOS Gold and Signal Blue, work on dark and light backgrounds, and stay recognisable at small sizes. It must not reuse the HERTZMES winged helmet; the two should look like one product family with separate artwork.
