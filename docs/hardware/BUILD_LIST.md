@@ -99,7 +99,8 @@ Counts are from the model as saved and may change by one or two when the print f
 | - | Electronics potting compound (pad boards, stud heads inside) | [Amazon search](https://www.amazon.com/s?k=electronics+potting+compound+silicone+two+part) |
 | - | 0.5 mm FR4 sheet (pack connector shims) | [Amazon search](https://www.amazon.com/s?k=FR4+sheet+0.5mm) |
 | - | Silicone foam sheet, 3 mm (connector keepers); foam edge tape (screen) | [Amazon search](https://www.amazon.com/s?k=silicone+foam+sheet+3mm+adhesive) |
-| 2 | Hinge torque insert, one per side: Reell TI-320 with knurled adapter is the candidate; about 0.4 to 0.5 N-m each (lid needs about 0.6 N-m to hold level). Torque value and pocket size not confirmed against Reell's drawing | [Reell TI-320](https://reell.com/product-listings/ti320) |
+| 2 | Hinge torque insert, Reell TI-320-0.50-02 (0.50 N-m, knurled adapter for plastics), one per side; two give 1.0 N-m against about 0.6 N-m needed. Pocket drawn from a text copy of Reell's drawing, so prove it on the hinge test slice before buying more than two | [Reell TI-320](https://reell.com/products/friction-hinges/ti-320-torque-insert); single-unit seller not confirmed |
+| 4 | M2.5 heat-set inserts and M2.5 x 12 screws (hinge filler blocks) | Same packs as the frame screws |
 | 2 | Dowel pin, 4 x 20 mm, stainless (hinge pins) | [Amazon search](https://www.amazon.com/s?k=4mm+x+20mm+stainless+dowel+pin) |
 | - | Paracord for the handle | [Amazon search](https://www.amazon.com/s?k=550+paracord+olive+drab) |
 
