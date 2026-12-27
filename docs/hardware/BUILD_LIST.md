@@ -1,81 +1,124 @@
 # TALARIA-8 MK I: build list with purchase links
 
-Date: 27 December 2026. This list follows the decisions of 26 and 27 December and **supersedes `BOM.md` where they differ**. `BOM.md`, `HARDWARE_MAP.md` and the build sheet have not been revised yet.
+Date: 27 December 2026 (second revision of the day). This list follows the case model as saved on 27 December and **supersedes `BOM.md` where they differ**. `BOM.md`, `HARDWARE_MAP.md` and the build sheet have not been revised yet.
 
-Nothing here has been ordered. "Checked" means the page was read on 27 December 2026. "Not re-checked" means the link follows the seller's normal address for that part number but was not opened tonight, so confirm the part number on the page before paying.
+Nothing here has been ordered.
+
+**About the Amazon links.** Amazon blocks automated reading, so no Amazon listing below has been opened or checked. Each Amazon link is a **search link** for the part; pick a listing, then confirm the part number, size and seller on the page before paying. Links to other sellers were read on 27 December unless marked.
 
 ## Decisions this list is built on
 
-- Processor board: Radxa Dragon Q6A, 8 GB (the only fixed part).
-- Battery: two RRC2020 smart packs, fixed inside the case. No swappable pack, no home-built pack.
-- Keyboard: iKey SL-75-OEM-USB (no pointing device).
-- Radios: Wi-Fi/Bluetooth (on the Q6A), GPS, RTL-SDR. **LoRa removed.**
-- Cooling: copper fin cooler with fan; air in and out through the rear wall.
-- Charging: 12 V Powerpole and USB-C. Vehicle mount passes 12 V and USB 2.0 through spring pins.
-- Case: flame-retardant polycarbonate, TPU 95A bumpers and gaskets.
+- Processor board: Radxa Dragon Q6A, 8 GB.
+- Screen: Winstar WF80GSYAUMNG0, 8 inch, 800 x 1280, capacitive touch, 900 nits (per Winstar).
+- Keyboard: DSI IKB89 (220 x 110 x 9 mm, silicone, touchpad).
+- Battery: two RRC2020 smart packs, fixed inside.
+- Radios: Wi-Fi/Bluetooth (on the Q6A), GPS, RTL-SDR, small LoRa kit in the lid.
+- Charging: USB-C only, plus the vehicle mount's contacts. No Powerpole.
+- Stylus: Panasonic FZ-VNPM11AU.
+- Case: Polymaker PolyMax PC-FR, TPU 95A, laser-cut 304 stainless from a cutting service.
 
-## 1. Order now (does not depend on anything still open)
+## 1. Core electronics
 
-| Qty | Part | Link | Price |
+| Qty | Part | Where | Price |
 |---|---|---|---|
-| 1 | Radxa Dragon Q6A, 8 GB | [Newegg listing](https://www.newegg.com/p/3C6-012R-02481) (third-party seller); Radxa's own partner is Arace Tech, arace.tech, cheaper when in stock | $183.99 at Newegg, checked. About $95 to $141 from Radxa partners |
-| 1 | Q6A copper case with fan, 5.7 mm | [Amazon](https://a.co/d/07lPua5T) (the listing you sent) | Not read; Amazon blocks automated reading |
-| 1 | SparkFun GNSS breakout MAX-M10S, GPS-18037 | [SparkFun](https://www.sparkfun.com/sparkfun-gnss-receiver-breakout-max-m10s-qwiic.html) | $45.95, in stock, checked |
-| 1 | GPS antenna, Taoglas AGGP.25F.07.0060A (25 mm active patch, U.FL) | [DigiKey 931-1145-ND](https://www.digikey.com/en/products/detail/taoglas-limited/AGGP-25F-07-0060A/3083243) | About $17.83, from a price aggregator |
-| 1 | U.FL to SMA male lead, 100 to 150 mm, for the GPS board's SMA jack | Any; DigiKey or Amazon | About $6 est. |
-| 1 | RTL-SDR Blog V4, dongle only | [RTL-SDR Blog store](https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/); the maker tells US buyers to use its Amazon US store, linked from that page | $29.95 list. The page showed some warehouses out of stock |
-| 1 | 256 GB M.2 2230 NVMe drive | Any brand | About $35 est. |
-| 1 | Adafruit CH334F 4-port USB hub breakout, part 5997 | [Adafruit](https://www.adafruit.com/product/5997), not re-checked | About $5 to $6.50 |
-| 1 | SparkFun Qwiic Mux TCA9548A, BOB-16784 (strap to 0x73) | [SparkFun](https://www.sparkfun.com/products/16784), not re-checked | $6.95 |
-| 1 | SparkFun BabyBuck 5 V, COM-21256 | [SparkFun](https://www.sparkfun.com/products/21256), not re-checked | $5.95 |
+| 1 | Radxa Dragon Q6A, 8 GB | [Amazon search](https://www.amazon.com/s?k=Radxa+Dragon+Q6A+8GB) · [Newegg](https://www.newegg.com/p/3C6-012R-02481) | $183.99 at Newegg |
+| 1 | Q6A copper case with fan, 5.7 mm | [Amazon listing you sent](https://a.co/d/07lPua5T) | Not read |
+| 1 | 256 GB (or larger) M.2 2230 NVMe drive | [Amazon search](https://www.amazon.com/s?k=M.2+2230+NVMe+SSD+256GB) | About $35 est. |
+| 1 | Radxa Display 8 HD (bench bring-up only) | [Amazon search](https://www.amazon.com/s?k=Radxa+Display+8+HD) | About $45 est. |
+| 1 | Coin cell with 2-pin 1.25 mm lead (Q6A clock) | [Amazon search](https://www.amazon.com/s?k=CR2032+battery+with+1.25mm+2+pin+connector+RTC) | About $6 est. |
+| 1 | USB-A to USB-A cable (recovery mode) | [Amazon search](https://www.amazon.com/s?k=USB+3.0+A+to+A+cable) | About $7 est. |
+| 1 | 3.3 V USB serial adapter | [Amazon search](https://www.amazon.com/s?k=USB+to+TTL+serial+adapter+3.3V+FT232) | About $8 est. |
+
+## 2. Screen, keyboard, stylus
+
+| Qty | Part | Where | Price |
+|---|---|---|---|
+| 1 | Winstar WF80GSYAUMNG0 (the version ending MNG0) | Not on Amazon. [Winstar page](https://www.winstar.com.tw/products/tft-lcd/ips-tft/8-inch-touchscreen-display.html); First Components (link given earlier in the project); search DigiKey for the part number | EUR 85.10 at First Components when last seen. Get 900 cd/m² confirmed in writing |
+| 1 | DSI IKB89 keyboard | [DSI shop](https://dsi-keyboards.com/?p=70367) · [Amazon search](https://www.amazon.com/s?k=DSI+IKB89+waterproof+keyboard+touchpad) | $72.50 at DSI, in stock |
+| 1 | Panasonic FZ-VNPM11AU stylus | [Amazon search](https://www.amazon.com/s?k=Panasonic+FZ-VNPM11AU+stylus) · eBay | About $20 to $25 |
+
+## 3. Battery and power
+
+| Qty | Part | Where | Price |
+|---|---|---|---|
+| 2 | RRC2020 smart pack (genuine) | **No authorised single-unit seller found.** Ask RRC power solutions Inc. (usa@rrc-ps.com, +1 714 777 3604) for a distributor. Do not buy "replacement for RRC2020" copies on Amazon or Newegg | Unknown; one unverified eBay listing at $199 |
+| 2 | RRC-MC20 battery connector | Newark/Farnell order code 3551372 | Quote |
+| 1 | TI BQ25798EVM charger board (bench) | DigiKey | $186.25 |
+| 1 | LTC4417 demo board DC1717B (bench) | DigiKey | $118.28 |
 | 1 | Pololu 12 V buck-boost S13V25F12 | pololu.com, search "S13V25F12" | $18.95 |
+| 1 | SparkFun BabyBuck 5 V, COM-21256 | [SparkFun](https://www.sparkfun.com/products/21256), not re-checked | $5.95 |
 | 1 | Pololu Mini Pushbutton Power Switch LV, item 2808 | [Pololu](https://www.pololu.com/product/2808), not re-checked | $4.95 |
-| 1 | DS3231 clock breakout | Adafruit or any | About $14 est. |
-| 3 | TI TPS22918 load switch with SOT-23-6 adapter boards (GPS, SDR, spare) | DigiKey | About $1 each est. |
-| 1 | PAM8302 amplifier breakout and small 8 ohm speaker | Adafruit or any | About $6 est. |
-| 1 | TI DRV5032 Hall switch and magnet (lid sensor) | DigiKey | About $3 est. |
-| 1 | Coin cell with 2-pin 1.25 mm lead (Q6A clock) | Any | About $4 est. |
-| 1 | USB-A to USB-A cable; 3.3 V USB serial adapter | Any | About $15 est. |
+| 1 | USB-C PD trigger/sink board, 12 V or 15 V | [Amazon search](https://www.amazon.com/s?k=USB-C+PD+trigger+board+12V+15V) | About $8 est. |
+| 1 | USB-C PD charger, 45 W or more, and a 12 V USB-C PD car charger | [Amazon search](https://www.amazon.com/s?k=USB-C+PD+car+charger+65W) | About $20 each est. |
+| - | 20 AWG silicone wire, red and black; inline blade fuse holders and fuses | [Amazon search](https://www.amazon.com/s?k=20+AWG+silicone+wire+red+black) | About $15 est. |
 
-**Removed from `BOM.md` phase A:** RAK Mini Meshtastic Starter Kit (LoRa is out).
+## 4. Radios and antennas
 
-## 2. Order after one answer
-
-| Qty | Part | Link | Waiting on |
+| Qty | Part | Where | Price |
 |---|---|---|---|
-| 2 | Wi-Fi/Bluetooth antenna, Taoglas FXP830.07.0100C (U.FL) | [DigiKey 931-1127-ND](https://www.digikey.com/en/products/detail/taoglas-limited/FXP830-07-0100C/2690267), about $3.58 | Which connector the Q6A's antenna sockets use (issue 7). If MHF4, buy FXP830.24.0100B instead |
-| 1 | iKey SL-75-OEM-USB keyboard kit (199.4 x 97.8 x 9.1 mm, red backlight) | [iKey](https://ikey.com/products/oem-compact-keyboard-sl-75-oem), quote only | iKey's price, lead time and dimensioned drawing; whether the backlight can be dimmed or switched off |
-| 1 | Winstar WF80GSYAUMNG0 8 inch panel | First Components, EUR 85.10 (link given earlier in the project) | Winstar's answers to issues 2 to 5 |
-| 2 | RRC2020 smart pack (3S3P, 99.6 Wh, 148.8 x 88.9 x 19.7 mm) | **No authorised single-unit seller found.** Avnet lists it with a 1,296-piece minimum. Ask RRC power solutions Inc. (usa@rrc-ps.com, +1 714 777 3604) for a distributor. One eBay listing claims new in original box at $199: [eBay 175606783117](https://www.ebay.com/itm/175606783117), authenticity unverified | A genuine source. Do not buy the $104 to $242 "replacement" packs on Newegg: they are copies, and the safety case for this design rests on certified packs |
-| 2 | RRC-MC20-90-10 battery connector (5 pin, 10 A, right angle, 27 x 13.7 x 9.9 mm) | Newark/Farnell order code 3551372; [LCSC lists the straight version](https://lcsc.com/product-detail/Blade-Shrapnel-Contact-Battery-Connectors_RRC-power-solutions-RRC-MC20-180-10_C6785899.html), out of stock when checked | Straight or right-angle, set by the case redraw |
+| 1 | SparkFun GNSS breakout MAX-M10S, GPS-18037 | [SparkFun](https://www.sparkfun.com/sparkfun-gnss-receiver-breakout-max-m10s-qwiic.html) · [Amazon search](https://www.amazon.com/s?k=SparkFun+MAX-M10S+GNSS+breakout) | $45.95 at SparkFun |
+| 1 | GPS antenna, Taoglas AGGP.25F.07.0060A | [DigiKey](https://www.digikey.com/en/products/detail/taoglas-limited/AGGP-25F-07-0060A/3083243) | About $18 |
+| 1 | U.FL to SMA male lead, 100 to 150 mm | [Amazon search](https://www.amazon.com/s?k=U.FL+IPEX+to+SMA+male+pigtail+15cm) | About $7 est. |
+| 1 | RTL-SDR Blog V4, dongle only | [Amazon search](https://www.amazon.com/s?k=RTL-SDR+Blog+V4+dongle) · [RTL-SDR Blog store](https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/) | $29.95 list. Buy only from the RTL-SDR Blog store on Amazon; copies are common |
+| 1 | SMA bulkhead to MCX or SMA lead for the SDR port | [Amazon search](https://www.amazon.com/s?k=SMA+female+bulkhead+pigtail+15cm) | About $7 est. |
+| 2 | Wi-Fi antenna, Taoglas FXP830.07.0100C (or the MHF4 version) | [DigiKey](https://www.digikey.com/en/products/detail/taoglas-limited/FXP830-07-0100C/2690267) | About $3.60 each. Wait for the Q6A connector type |
+| 1 | Seeed XIAO nRF52840 & Wio-SX1262 kit (LoRa) | [Amazon search](https://www.amazon.com/s?k=Seeed+XIAO+nRF52840+Wio-SX1262+kit+Meshtastic) · Seeed store | $13.49 list |
+| 1 | LoRa antenna, Taoglas FXP890.07.0100C | DigiKey, search the part number | About $8 est. |
 
-## 3. Power bench (changed by the smart-pack decision)
+## 5. Small boards
 
-| Qty | Part | Source | Price |
+| Qty | Part | Where | Price |
 |---|---|---|---|
-| 1 | TI BQ25798EVM charger board (set charge voltage to 12.55 V or less for the RRC2020) | DigiKey | $186.25 |
-| 1 | LTC4417 demo board DC1717B | DigiKey | $118.28 |
-| 1 | USB-C PD sink breakout that can request 12 V or 15 V (candidate: Adafruit HUSB238 breakout) | Adafruit | About $6 est., not checked |
-| - | Powerpole connectors, inline fuses, 12 V 6 to 8 A supply | Powerwerx or any | About $40 est. |
+| 1 | Adafruit CH334F USB hub breakout, 5997 | [Adafruit](https://www.adafruit.com/product/5997), not re-checked | About $6 |
+| 1 | SparkFun Qwiic Mux TCA9548A, BOB-16784 | [SparkFun](https://www.sparkfun.com/products/16784), not re-checked | $6.95 |
+| 1 | DS3231 clock breakout | [Amazon search](https://www.amazon.com/s?k=DS3231+RTC+module) | About $8 est. |
+| 4 | TPS22918 load switch on SOT-23-6 adapter (GPS, SDR, LoRa, spare) | DigiKey | About $1 each est. |
+| 1 | PAM8302 amplifier and small 8 ohm speaker | [Amazon search](https://www.amazon.com/s?k=PAM8302+amplifier+8+ohm+speaker) | About $9 est. |
+| 1 | DRV5032 Hall switch and small magnet (lid sensor) | DigiKey | About $3 est. |
 
-**No longer needed:** BQ40Z50EVM-561, EV2400, twelve Molicel P50B cells, nickel strip, thermistors, spot welder. The RRC2020 has its own gauge and protection. That removes about $450 from phase B.
+## 6. Case hardware
 
-## 4. Not chosen yet (set by the case redraw now in progress)
+Counts are from the model as saved and may change by one or two when the print files are exported.
+
+| Qty | Part | Where |
+|---|---|---|
+| 30 | M2.5 heat-set inserts | [Amazon search](https://www.amazon.com/s?k=M2.5+heat+set+inserts+brass) |
+| 14 | M2.5 frame screws, stainless | [Amazon search](https://www.amazon.com/s?k=M2.5+stainless+screw+assortment) |
+| 12 | M2.5 x 6 screws | Same assortment |
+| 8 | M2 heat-set inserts and M2 x 5 flat-head screws (screen bezel) | [Amazon search](https://www.amazon.com/s?k=M2+heat+set+inserts+brass) · [screws](https://www.amazon.com/s?k=M2+x+5mm+flat+head+stainless+screws) |
+| 2 | M12 x 1.5 screw-in pressure vent, opening at or below 5 kPa | Not chosen yet; a specific part is needed |
+| 1 | Compression spring, about 5.5 mm OD, 0.8 mm wire, 34 mm free length | [Amazon search](https://www.amazon.com/s?k=compression+spring+assortment+stainless); size is a guess |
+| 2 | 1.6 mm stainless pins (latch hooks) | [Amazon search](https://www.amazon.com/s?k=1.6mm+stainless+dowel+pin) |
+| - | Neutral-cure silicone sealant; structural adhesive for the wall strips | [Amazon search](https://www.amazon.com/s?k=neutral+cure+silicone+sealant+electronics) |
+| - | Closed-cell foam sheet, 2 to 3 mm (pack pads) | [Amazon search](https://www.amazon.com/s?k=closed+cell+foam+sheet+adhesive+3mm) |
+| - | Fine stainless mesh (vent screens); rubber grommets, 7 and 8 mm | [Amazon search](https://www.amazon.com/s?k=stainless+steel+mesh+sheet+fine) · [grommets](https://www.amazon.com/s?k=rubber+grommet+assortment) |
+| - | Anti-shatter screen film, 8 inch | [Amazon search](https://www.amazon.com/s?k=anti+shatter+screen+protector+film+8+inch+tablet+universal) |
+| - | Paracord for the handle | [Amazon search](https://www.amazon.com/s?k=550+paracord+olive+drab) |
+
+## 7. Printing and metal
+
+| Qty | Part | Where | Price |
+|---|---|---|---|
+| 3 spools | Polymaker PolyMax PC-FR, 1.75 mm, black | [Polymaker shop](https://shop.polymaker.com/products/polymax-pc-fr) · [Amazon search](https://www.amazon.com/s?k=Polymaker+PolyMax+PC-FR+1.75mm) | $54.99 each. Being discontinued |
+| 1 spool | TPU 95A, black | [Amazon search](https://www.amazon.com/s?k=Polymaker+PolyFlex+TPU95+1.75mm+black) | About $30 est. |
+| 1 set | Laser-cut 304 stainless: one sheet about 310 x 180 mm in 1 mm, one about 72 x 31 mm in 3 mm | Online cutting service; cutting files to be exported from the model | Quote |
+
+## 8. Not chosen yet
 
 | Item | What decides it |
 |---|---|
-| Panel connectors: Powerpole, USB-C, USB-A, 3.5 mm 4-pole jack, SMA bulkhead lead | Final wall thickness and port spacing |
-| Friction hinges and lid latch | Lid weight and hinge position in the redraw |
-| Dock contact board (case side) and spring pins (mount side) | Pad layout in the redraw; the mount is the next piece of work |
-| Fan filter mesh, grommets, per-pack fuses, heat-set inserts (M2.5, M3), screws | Final hole sizes |
-| Flame-retardant polycarbonate and TPU 95A filament | Your choice of brand; check the flame rating on the data sheet (UL 94 V-0 at the wall thickness used) |
-| Backlight driver, display adapter board, power board | Vendor answers (issues 2 to 9) |
+| Friction hinges | Lid weight and hinge position; not drawn |
+| Port sockets: USB-C, USB-A, 3.5 mm 4-pole jack | Gallery depth in the final model |
+| Display adapter board, backlight driver, power board | Winstar's answers and the bench work |
+| Dock contact board and the vehicle mount | Next piece of work |
+| Real pressure vents | A rated part that opens at or below 5 kPa |
 
-## 5. Sources read for this list
+## 9. Sources read
 
-- iKey product pages: SL-75-OEM, SLK-79-OEM-FSR, SLK-80-FSR-OEM, SLK-880-FSR-OEM, KYB-81-OEM, TMLT-870-OEM, OEM and attachable collections.
+- Winstar WF80GSYAUMNG0 product page; Unisystem listing (which shows 300 cd/m², in conflict with Winstar's 900).
+- DSI IKB89 page on dsi-keyboards.com: $72.50, in stock, 220 x 110 x 9 mm, IP68.
+- Seeed data sheet for kit 102010710: $13.49, 8 x 22 x 23 mm.
 - SparkFun GPS-18037 page: $45.95, in stock.
-- RTL-SDR Blog store page and V4 release post.
-- RRC MC20 series data sheet (via Mouser); Texim Europe RRC-MC20-90-10 page; Avnet RRC2020 page; RRC2020 data sheet revision J (10.80 V, 9.22 Ah, 99.6 Wh, 6.2 A maximum charge).
-- DigiKey and aggregator listings for Taoglas AGGP.25F.07.0060A and FXP830.07.0100C.
-- Newegg listing for the Dragon Q6A 8 GB.
+- Polymaker PolyMax PC-FR shop page and wiki (discontinuation notice).
+- Galaxus and CompSource listings for the FZ-VNPM11AU stylus: 140 x 9 mm, 20 g.
+- RTL-SDR Blog store page; Avnet and data sheet pages for the RRC2020; RRC MC20 data sheet.
