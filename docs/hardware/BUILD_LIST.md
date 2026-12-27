@@ -99,6 +99,8 @@ Counts are from the model as saved and may change by one or two when the print f
 | - | Electronics potting compound (pad boards, stud heads inside) | [Amazon search](https://www.amazon.com/s?k=electronics+potting+compound+silicone+two+part) |
 | - | 0.5 mm FR4 sheet (pack connector shims) | [Amazon search](https://www.amazon.com/s?k=FR4+sheet+0.5mm) |
 | - | Silicone foam sheet, 3 mm (connector keepers); foam edge tape (screen) | [Amazon search](https://www.amazon.com/s?k=silicone+foam+sheet+3mm+adhesive) |
+| 2 | Hinge torque insert, one per side: Reell TI-320 with knurled adapter is the candidate; about 0.4 to 0.5 N-m each (lid needs about 0.6 N-m to hold level). Torque value and pocket size not confirmed against Reell's drawing | [Reell TI-320](https://reell.com/product-listings/ti320) |
+| 2 | Dowel pin, 4 x 20 mm, stainless (hinge pins) | [Amazon search](https://www.amazon.com/s?k=4mm+x+20mm+stainless+dowel+pin) |
 | - | Paracord for the handle | [Amazon search](https://www.amazon.com/s?k=550+paracord+olive+drab) |
 
 ## 7. Printing and metal
@@ -119,9 +121,9 @@ Order from an online laser-cutting service such as [SendCutSend](https://sendcut
 
 | Qty | Part | Stock thickness | Outline, about | Notes |
 |---|---|---|---|---|
-| 1 | Mounting plate | 4.75 mm | 170 x 216 mm | AMPS holes tapped M5, VESA 75 holes tapped M4; ask the service to tap, or tap by hand |
+| 1 | Mounting plate | 6.35 mm | 170 x 216 mm | AMPS holes tapped M5, VESA 75 holes tapped M4; ask the service to tap, or tap by hand |
 | 2 | Latch plate | 6.35 mm | 21 x 40 mm | Deburr all edges |
-| 2 | Latch bracket plate | 3.18 mm | 22 x 48 mm | Welded to the mounting plate by a qualified welder |
+| 2 | Latch bracket plate | 3.18 mm | 22 x 50 mm | Welded to the mounting plate by a qualified welder |
 | 2 | Upper tongue | 3.18 mm | 30 x 22 mm | |
 | 2 | Lower tongue | 2.54 mm | 30 x 20 mm | |
 | 2 each | Front shim pad | 0.76, 1.22, 1.52 mm | 17 x 15 mm | Pick one pair at assembly |
@@ -136,8 +138,9 @@ Welding: the two bracket plates are welded to the mounting plate. Use a local we
 | 1 | Dowel pin, 5 x 28 mm, stainless (latch pivot) | [Amazon search](https://www.amazon.com/s?k=5mm+x+28mm+stainless+dowel+pin) |
 | 1 | Dowel pin, 4 x 28 mm, stainless (latch stop) | [Amazon search](https://www.amazon.com/s?k=4mm+x+28mm+stainless+dowel+pin) |
 | 4 | Stainless sleeve, 7 mm OD, 4.3 mm bore, cut to about 38 mm | [Amazon search](https://www.amazon.com/s?k=stainless+steel+tube+7mm+OD+4.5mm+ID); file to length |
-| 4 | M4 x 55 flat-head screws, stainless, with M4 nyloc nuts | [Amazon search](https://www.amazon.com/s?k=M4+x+55mm+flat+head+stainless+screw) · [Amazon search](https://www.amazon.com/s?k=M4+nyloc+nut+stainless) |
+| 4 | M4 x 60 flat-head screws, stainless, with M4 nyloc nuts | [Amazon search](https://www.amazon.com/s?k=M4+x+60mm+flat+head+stainless+screw) · [Amazon search](https://www.amazon.com/s?k=M4+nyloc+nut+stainless) |
 | 4 | M5 x 30 flat-head screws, stainless, with M5 nyloc nuts | [Amazon search](https://www.amazon.com/s?k=M5+x+30mm+flat+head+stainless+screw) · [Amazon search](https://www.amazon.com/s?k=M5+nyloc+nut+stainless) |
+| 2 | M3 x 16 screws (tongue caps) | [Amazon search](https://www.amazon.com/s?k=M3+x+16mm+stainless+screw) |
 | 2 | Compression springs for the latch | [Amazon search](https://www.amazon.com/s?k=compression+spring+assortment+stainless); size and force are not settled |
 | - | M3 heat-set inserts and M3 x 8 screws (cover) | [Amazon search](https://www.amazon.com/s?k=M3+heat+set+inserts+brass); count comes with the print files |
 | 1 | Mount: VESA 75 pedestal or arm rated for at least 6 kg, or an AMPS base | [Amazon search](https://www.amazon.com/s?k=RAM+mount+VESA+75+plate); VESA is the stronger pattern |
@@ -172,7 +175,7 @@ These belong on the power board, which is not designed yet.
 
 | Item | What decides it |
 |---|---|
-| Friction hinges | Lid weight and hinge position; not drawn |
+| Hinge torque insert part number | Reell's sales drawing and a single-unit source |
 | Port sockets: USB-C, USB-A, 3.5 mm 4-pole jack | Gallery depth in the final model |
 | Display adapter board, backlight driver, power board | Winstar's answers and the bench work |
 | Latch springs, pogo pin part, fuse holder part | Bench trial of the printed cradle |
