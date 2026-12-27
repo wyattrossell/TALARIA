@@ -93,6 +93,12 @@ Counts are from the model as saved and may change by one or two when the print f
 | - | Closed-cell foam sheet, 2 to 3 mm (pack pads) | [Amazon search](https://www.amazon.com/s?k=closed+cell+foam+sheet+adhesive+3mm) |
 | - | Fine stainless mesh (vent screens); rubber grommets, 7 and 8 mm | [Amazon search](https://www.amazon.com/s?k=stainless+steel+mesh+sheet+fine) · [grommets](https://www.amazon.com/s?k=rubber+grommet+assortment) |
 | - | Anti-shatter screen film, 8 inch | [Amazon search](https://www.amazon.com/s?k=anti+shatter+screen+protector+film+8+inch+tablet+universal) |
+| 3 | More M2 heat-set inserts and M2 x 5 flat-head screws (bezel now has eleven) | Same packs as above |
+| 11 | Dock contact studs: M2 x 8 pan-head screws, nickel-plated brass, with M2 brass nuts | [Amazon search](https://www.amazon.com/s?k=M2+x+8mm+brass+pan+head+screw+nickel+plated) · [Amazon search](https://www.amazon.com/s?k=M2+brass+hex+nut) |
+| 11 | M2 sealing washers (fibre or silicone, about 0.5 mm) | [Amazon search](https://www.amazon.com/s?k=M2+silicone+sealing+washer) |
+| - | Electronics potting compound (pad boards, stud heads inside) | [Amazon search](https://www.amazon.com/s?k=electronics+potting+compound+silicone+two+part) |
+| - | 0.5 mm FR4 sheet (pack connector shims) | [Amazon search](https://www.amazon.com/s?k=FR4+sheet+0.5mm) |
+| - | Silicone foam sheet, 3 mm (connector keepers); foam edge tape (screen) | [Amazon search](https://www.amazon.com/s?k=silicone+foam+sheet+3mm+adhesive) |
 | - | Paracord for the handle | [Amazon search](https://www.amazon.com/s?k=550+paracord+olive+drab) |
 
 ## 7. Printing and metal
@@ -101,19 +107,78 @@ Counts are from the model as saved and may change by one or two when the print f
 |---|---|---|---|
 | 3 spools | Polymaker PolyMax PC-FR, 1.75 mm, black | [Polymaker shop](https://shop.polymaker.com/products/polymax-pc-fr) · [Amazon search](https://www.amazon.com/s?k=Polymaker+PolyMax+PC-FR+1.75mm) | $54.99 each. Being discontinued |
 | 1 spool | TPU 95A, black | [Amazon search](https://www.amazon.com/s?k=Polymaker+PolyFlex+TPU95+1.75mm+black) | About $30 est. |
-| 1 set | Laser-cut 304 stainless: one sheet about 310 x 180 mm in 1 mm, one about 72 x 31 mm in 3 mm | Online cutting service; cutting files to be exported from the model | Quote |
+| 1 set | Laser-cut 304 stainless for the laptop and the cradle | See section 8 | Quote |
 
-## 8. Not chosen yet
+## 8. Vehicle cradle
+
+Draft, not cleared for power or vehicle use. Counts follow the model as saved on 27 Dec and may change with the last drawing pass.
+
+### 8a. Metal to have cut (304 stainless)
+
+Order from an online laser-cutting service such as [SendCutSend](https://sendcutsend.com/materials/stainless-steel-304/) or [OSH Cut](https://www.oshcut.com/). SendCutSend's stock 304 thicknesses are 0.76, 1.22, 1.52, 1.88, 2.54, 3.18, 4.75 and 6.35 mm, so every part is being redrawn to one of those. Cutting files (DXF) come from the model once the last pass is checked. Do not order before then.
+
+| Qty | Part | Stock thickness | Outline, about | Notes |
+|---|---|---|---|---|
+| 1 | Mounting plate | 4.75 mm | 170 x 216 mm | AMPS holes tapped M5, VESA 75 holes tapped M4; ask the service to tap, or tap by hand |
+| 2 | Latch plate | 6.35 mm | 21 x 40 mm | Deburr all edges |
+| 2 | Latch bracket plate | 3.18 mm | 22 x 48 mm | Welded to the mounting plate by a qualified welder |
+| 2 | Upper tongue | 3.18 mm | 30 x 22 mm | |
+| 2 | Lower tongue | 2.54 mm | 30 x 20 mm | |
+| 2 each | Front shim pad | 0.76, 1.22, 1.52 mm | 17 x 15 mm | Pick one pair at assembly |
+| 1 set | Laptop parts: wall strips, pack plates, socket liners, lanyard straps, frame stiffener, latch hooks and bolt | 0.76 or 1.22 mm, and 3.18 mm | Fits a 310 x 180 mm sheet and a 72 x 31 mm sheet | Thickness per part comes with the cutting files |
+
+Welding: the two bracket plates are welded to the mounting plate. Use a local welding shop if you do not TIG weld stainless.
+
+### 8b. Bought metal parts
+
+| Qty | Part | Where |
+|---|---|---|
+| 1 | Dowel pin, 5 x 28 mm, stainless (latch pivot) | [Amazon search](https://www.amazon.com/s?k=5mm+x+28mm+stainless+dowel+pin) |
+| 1 | Dowel pin, 4 x 28 mm, stainless (latch stop) | [Amazon search](https://www.amazon.com/s?k=4mm+x+28mm+stainless+dowel+pin) |
+| 4 | Stainless sleeve, 7 mm OD, 4.3 mm bore, cut to about 38 mm | [Amazon search](https://www.amazon.com/s?k=stainless+steel+tube+7mm+OD+4.5mm+ID); file to length |
+| 4 | M4 x 55 flat-head screws, stainless, with M4 nyloc nuts | [Amazon search](https://www.amazon.com/s?k=M4+x+55mm+flat+head+stainless+screw) · [Amazon search](https://www.amazon.com/s?k=M4+nyloc+nut+stainless) |
+| 4 | M5 x 30 flat-head screws, stainless, with M5 nyloc nuts | [Amazon search](https://www.amazon.com/s?k=M5+x+30mm+flat+head+stainless+screw) · [Amazon search](https://www.amazon.com/s?k=M5+nyloc+nut+stainless) |
+| 2 | Compression springs for the latch | [Amazon search](https://www.amazon.com/s?k=compression+spring+assortment+stainless); size and force are not settled |
+| - | M3 heat-set inserts and M3 x 8 screws (cover) | [Amazon search](https://www.amazon.com/s?k=M3+heat+set+inserts+brass); count comes with the print files |
+| 1 | Mount: VESA 75 pedestal or arm rated for at least 6 kg, or an AMPS base | [Amazon search](https://www.amazon.com/s?k=RAM+mount+VESA+75+plate); VESA is the stronger pattern |
+
+### 8c. Electronics inside the cradle
+
+| Qty | Part | Where | Notes |
+|---|---|---|---|
+| 1 | Cigarette-lighter plug lead, fused, 16 AWG, about 2 m | [Amazon search](https://www.amazon.com/s?k=fused+cigarette+lighter+plug+16+AWG+pigtail) | Fit a 5 A fuse in the plug as well |
+| 1 | ATO/ATC blade fuse holder, sealed, panel or inline type | [Amazon search](https://www.amazon.com/s?k=ATO+ATC+blade+fuse+holder+waterproof) | Must fit a 24 x 9 x 20 mm space; measure before buying |
+| 1 pack | ATO/ATC blade fuses, 5 A | [Amazon search](https://www.amazon.com/s?k=ATC+blade+fuse+5+amp) | One fitted, one spare |
+| 1 | Small blade fuse puller | [Amazon search](https://www.amazon.com/s?k=blade+fuse+puller) | A printed one is drawn too |
+| 1 | 12 V automotive surge protector or TVS diode (SMBJ18A class) | [Amazon search](https://www.amazon.com/s?k=SMBJ18A+TVS+diode) | Not designed yet |
+| 1 | 12 V to 5 V buck converter, 3 A or more | [Amazon search](https://www.amazon.com/s?k=12V+to+5V+3A+buck+converter+module) | Powers the hub and its four sockets |
+| 1 | USB 2.0 four-port hub board | [Amazon search](https://www.amazon.com/s?k=USB+2.0+hub+board+4+port+module) | Board must fit the rear pocket; measure before buying |
+| 4 | USB-A panel socket, rear face | [Amazon search](https://www.amazon.com/s?k=USB+A+female+panel+mount+socket+solder) | |
+| 11 | Spring (pogo) pins, about 1.5 mm, rated 3 A or more each, sealed type | [Amazon search](https://www.amazon.com/s?k=pogo+pin+3A+spring+loaded+contact) | Rating matters more than size; the block is redrawn to the pin you buy |
+| 1 | Protoboard or small custom board for the pin block | [Amazon search](https://www.amazon.com/s?k=double+sided+prototype+board+FR4) | |
+| - | 16 AWG and 22 AWG silicone wire, heat-shrink, braided sleeve | [Amazon search](https://www.amazon.com/s?k=16+AWG+silicone+wire+red+black) | |
+
+### 8d. For the laptop's side of the dock
+
+| Qty | Part | Notes |
+|---|---|---|
+| 1 | Schottky or ideal-diode on the 12 V studs | Blocks the packs from feeding the studs |
+| 1 | Small fuse or resettable fuse on the 12 V studs | |
+| 3 | ESD protection on D+, D- and ID | |
+
+These belong on the power board, which is not designed yet.
+
+## 9. Not chosen yet
 
 | Item | What decides it |
 |---|---|
 | Friction hinges | Lid weight and hinge position; not drawn |
 | Port sockets: USB-C, USB-A, 3.5 mm 4-pole jack | Gallery depth in the final model |
 | Display adapter board, backlight driver, power board | Winstar's answers and the bench work |
-| Dock contact board and the vehicle mount | Next piece of work |
+| Latch springs, pogo pin part, fuse holder part | Bench trial of the printed cradle |
 | Real pressure vents | A rated part that opens at or below 5 kPa |
 
-## 9. Sources read
+## 10. Sources read
 
 - Winstar WF80GSYAUMNG0 product page; Unisystem listing (which shows 300 cd/m², in conflict with Winstar's 900).
 - DSI IKB89 page on dsi-keyboards.com: $72.50, in stock, 220 x 110 x 9 mm, IP68.
