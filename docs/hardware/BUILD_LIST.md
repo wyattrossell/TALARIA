@@ -1,8 +1,10 @@
 # TALARIA-8 MK I: build list with purchase links
 
-Date: 27 December 2026 (evening revision). This is the complete purchase list for the laptop and the vehicle cradle. It follows the case model as saved on 27 December and **supersedes `BOM.md` where they differ**. `BOM.md`, `HARDWARE_MAP.md` and the build sheet have not been revised yet.
+Date: 28 December 2026. This is the complete purchase list for the laptop and the vehicle cradle. It follows the case model as saved on 27 December and **supersedes `BOM.md` where they differ**. `BOM.md`, `HARDWARE_MAP.md` and the build sheet have not been revised yet.
 
 Nothing here has been ordered. The design is cleared only for an unpowered fit, latch, hinge and drop trial; it is not cleared for battery packs, power or vehicle use.
+
+**Print materials.** PLA for fit checks only; ASA and TPU for the next iteration (unpowered trials only, ASA is not flame retardant); PC-FR and TPU for the final.
 
 **Buy now or wait.** Rows marked WAIT depend on a test print, a measurement or a vendor answer; everything else can be bought now.
 
@@ -106,7 +108,7 @@ Counts are from the model as saved and may change by one or two when the print f
 | 2 | Hinge torque insert, Reell TI-320-0.50-02 (0.50 N-m, knurled adapter for plastics), one per side. WAIT for the hinge test slice before buying more than two | [Reell TI-320](https://reell.com/products/friction-hinges/ti-320-torque-insert); ask Reell for a sample or distributor, single-unit seller not confirmed |
 | 2 + 6 | M2.5 x 12 (2) and M2.5 x 8 (6) screws, with 8 M2.5 washers (lid rear pads and front bumpers) | Same assortment as the frame screws |
 | - | Braided cable sleeve, 4 to 6 mm, and flame-retardant silicone sealant (hinge cable runs and exits) | [Amazon search](https://www.amazon.com/s?k=braided+cable+sleeving+4mm) · [Amazon search](https://www.amazon.com/s?k=flame+retardant+silicone+sealant+UL94) |
-| 2 | M2 x 8 thread-forming flat-head screws (hinge end caps) | [Amazon search](https://www.amazon.com/s?k=M2+x+8mm+thread+forming+screw+flat+head+plastic) |
+| 2 | M2 x 8 thread-forming pan-head screws (hinge end caps) | [Amazon search](https://www.amazon.com/s?k=M2+x+8mm+thread+forming+screw+pan+head+plastic) |
 | - | Slow-cure epoxy (hinge inserts) and flexible adhesive (TPU corner pads) | [Amazon search](https://www.amazon.com/s?k=JB+Weld+plastic+bonder+epoxy) |
 | 2 | Dowel pin, 4 x 20 mm, stainless (hinge pins) | [Amazon search](https://www.amazon.com/s?k=4mm+x+20mm+stainless+dowel+pin) |
 | 1 each | Port sockets on short leads: USB-C panel socket, USB-A panel socket, 3.5 mm 4-pole (TRRS) panel jack. WAIT: measure against the port gallery | [Amazon search](https://www.amazon.com/s?k=USB-C+panel+mount+socket+short+cable) · [Amazon search](https://www.amazon.com/s?k=USB+A+panel+mount+socket+short+cable) · [Amazon search](https://www.amazon.com/s?k=3.5mm+TRRS+panel+mount+jack) |
