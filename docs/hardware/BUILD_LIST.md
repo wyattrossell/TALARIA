@@ -84,7 +84,7 @@ Counts are from the model as saved and may change by one or two when the print f
 
 | Qty | Part | Where |
 |---|---|---|
-| 36 | M2.5 heat-set inserts (30 case, 6 lid pads and bumpers) | [Amazon search](https://www.amazon.com/s?k=M2.5+heat+set+inserts+brass) |
+| 38 | M2.5 heat-set inserts (30 case, 8 lid pads and bumpers) | [Amazon search](https://www.amazon.com/s?k=M2.5+heat+set+inserts+brass) |
 | 14 | M2.5 frame screws, stainless | [Amazon search](https://www.amazon.com/s?k=M2.5+stainless+screw+assortment) |
 | 12 | M2.5 x 6 screws | Same assortment |
 | 11 | M2 heat-set inserts and M2 x 5 flat-head screws (screen bezel) | [Amazon search](https://www.amazon.com/s?k=M2+heat+set+inserts+brass) · [screws](https://www.amazon.com/s?k=M2+x+5mm+flat+head+stainless+screws) |
@@ -101,7 +101,8 @@ Counts are from the model as saved and may change by one or two when the print f
 | - | 0.5 mm FR4 sheet (pack connector shims) | [Amazon search](https://www.amazon.com/s?k=FR4+sheet+0.5mm) |
 | - | Silicone foam sheet, 3 mm (connector keepers); foam edge tape (screen) | [Amazon search](https://www.amazon.com/s?k=silicone+foam+sheet+3mm+adhesive) |
 | 2 | Hinge torque insert, Reell TI-320-0.50-02 (0.50 N-m, knurled adapter for plastics), one per side. WAIT for the hinge test slice before buying more than two | [Reell TI-320](https://reell.com/products/friction-hinges/ti-320-torque-insert); ask Reell for a sample or distributor, single-unit seller not confirmed |
-| 4 | M2.5 x 12 and 2 M2.5 x 8 screws, with 4 M2.5 washers (lid rear pads and front bumpers) | Same assortment as the frame screws |
+| 2 + 6 | M2.5 x 12 (2) and M2.5 x 8 (6) screws, with 8 M2.5 washers (lid rear pads and front bumpers) | Same assortment as the frame screws |
+| - | Braided cable sleeve, 4 to 6 mm, and flame-retardant silicone sealant (hinge cable runs and exits) | [Amazon search](https://www.amazon.com/s?k=braided+cable+sleeving+4mm) · [Amazon search](https://www.amazon.com/s?k=flame+retardant+silicone+sealant+UL94) |
 | 2 | M2 x 8 thread-forming flat-head screws (hinge end caps) | [Amazon search](https://www.amazon.com/s?k=M2+x+8mm+thread+forming+screw+flat+head+plastic) |
 | - | Slow-cure epoxy (hinge inserts) and flexible adhesive (TPU corner pads) | [Amazon search](https://www.amazon.com/s?k=JB+Weld+plastic+bonder+epoxy) |
 | 2 | Dowel pin, 4 x 20 mm, stainless (hinge pins) | [Amazon search](https://www.amazon.com/s?k=4mm+x+20mm+stainless+dowel+pin) |
