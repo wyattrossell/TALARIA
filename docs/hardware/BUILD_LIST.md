@@ -11,6 +11,8 @@ Nothing here has been ordered. The design is cleared only for an unpowered fit, 
 ## Decisions this list is built on
 
 - Processor board: Radxa Dragon Q6A, 8 GB.
+- Cooling: Radxa Armor Case 7056A (passive) with a small 5 V blower; the copper fan case is out of stock.
+- Lid opens a full 180 degrees; no lid stop.
 - Screen: Winstar WF80GSYAUMNG0, 8 inch, 800 x 1280, capacitive touch, 900 nits (per Winstar).
 - Keyboard: DSI IKB89 (220 x 110 x 9 mm, silicone, touchpad).
 - Battery: two RRC2020 smart packs, fixed inside.
@@ -24,7 +26,8 @@ Nothing here has been ordered. The design is cleared only for an unpowered fit, 
 | Qty | Part | Where | Price |
 |---|---|---|---|
 | 1 | Radxa Dragon Q6A, 8 GB | [Amazon search](https://www.amazon.com/s?k=Radxa+Dragon+Q6A+8GB) · [Newegg](https://www.newegg.com/p/3C6-012R-02481) | $183.99 at Newegg |
-| 1 | Q6A copper case with fan, 5.7 mm | [Amazon listing you sent](https://a.co/d/07lPua5T) | Not read |
+| 1 | Radxa Armor Case 7056A (passive; top and bottom covers, both used) | [Radxa page](https://radxa.com/products/accessories/armor-case-7056a) · [Amazon search](https://www.amazon.com/s?k=Radxa+Armor+Case+7056A) | Not priced. Measure both covers on arrival; sellers disagree on the bottom cover's thickness |
+| 1 | 5 V blower, 30 x 30 x 10 mm (3010), low-noise type | [Amazon search](https://www.amazon.com/s?k=3010+blower+fan+5V+30x30x10+quiet) | About $6 est. Runs only when hot |
 | 1 | 256 GB (or larger) M.2 2230 NVMe drive | [Amazon search](https://www.amazon.com/s?k=M.2+2230+NVMe+SSD+256GB) | About $35 est. |
 | 1 | Radxa Display 8 HD (bench bring-up only) | [Amazon search](https://www.amazon.com/s?k=Radxa+Display+8+HD) | About $45 est. |
 | 1 | Coin cell with 2-pin 1.25 mm lead (Q6A clock) | [Amazon search](https://www.amazon.com/s?k=CR2032+battery+with+1.25mm+2+pin+connector+RTC) | About $6 est. |
@@ -84,7 +87,7 @@ Counts are from the model as saved and may change by one or two when the print f
 
 | Qty | Part | Where |
 |---|---|---|
-| 38 | M2.5 heat-set inserts (30 case, 8 lid pads and bumpers) | [Amazon search](https://www.amazon.com/s?k=M2.5+heat+set+inserts+brass) |
+| 40 | M2.5 heat-set inserts (30 case, 8 lid pads and bumpers, 2 port cover pivots) | [Amazon search](https://www.amazon.com/s?k=M2.5+heat+set+inserts+brass) |
 | 14 | M2.5 frame screws, stainless | [Amazon search](https://www.amazon.com/s?k=M2.5+stainless+screw+assortment) |
 | 12 | M2.5 x 6 screws | Same assortment |
 | 11 | M2 heat-set inserts and M2 x 5 flat-head screws (screen bezel) | [Amazon search](https://www.amazon.com/s?k=M2+heat+set+inserts+brass) · [screws](https://www.amazon.com/s?k=M2+x+5mm+flat+head+stainless+screws) |
@@ -107,6 +110,8 @@ Counts are from the model as saved and may change by one or two when the print f
 | - | Slow-cure epoxy (hinge inserts) and flexible adhesive (TPU corner pads) | [Amazon search](https://www.amazon.com/s?k=JB+Weld+plastic+bonder+epoxy) |
 | 2 | Dowel pin, 4 x 20 mm, stainless (hinge pins) | [Amazon search](https://www.amazon.com/s?k=4mm+x+20mm+stainless+dowel+pin) |
 | 1 each | Port sockets on short leads: USB-C panel socket, USB-A panel socket, 3.5 mm 4-pole (TRRS) panel jack. WAIT: measure against the port gallery | [Amazon search](https://www.amazon.com/s?k=USB-C+panel+mount+socket+short+cable) · [Amazon search](https://www.amazon.com/s?k=USB+A+panel+mount+socket+short+cable) · [Amazon search](https://www.amazon.com/s?k=3.5mm+TRRS+panel+mount+jack) |
+| 2 | Port cover pivots: M2.5 x 8 pan-head screws, 8 mm washers, 4 mm sleeves 3.5 mm long (or two M2.5 shoulder screws), 2 more M2.5 heat-set inserts | [Amazon search](https://www.amazon.com/s?k=M2.5+shoulder+screw+stainless) |
+| 2 | Flame-rated silicone foam strip, about 3 x 60 x 2 mm (holds the armor case down) | Cut from the silicone foam sheet above |
 | - | Paracord for the handle | [Amazon search](https://www.amazon.com/s?k=550+paracord+olive+drab) |
 
 ## 7. Printing and metal
