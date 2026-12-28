@@ -1,8 +1,10 @@
 # TALARIA-8 MK I: build list with purchase links
 
-Date: 27 December 2026 (second revision of the day). This list follows the case model as saved on 27 December and **supersedes `BOM.md` where they differ**. `BOM.md`, `HARDWARE_MAP.md` and the build sheet have not been revised yet.
+Date: 27 December 2026 (evening revision). This is the complete purchase list for the laptop and the vehicle cradle. It follows the case model as saved on 27 December and **supersedes `BOM.md` where they differ**. `BOM.md`, `HARDWARE_MAP.md` and the build sheet have not been revised yet.
 
-Nothing here has been ordered.
+Nothing here has been ordered. The design is cleared only for an unpowered fit, latch, hinge and drop trial; it is not cleared for battery packs, power or vehicle use.
+
+**Buy now or wait.** Rows marked WAIT depend on a test print, a measurement or a vendor answer; everything else can be bought now.
 
 **About the Amazon links.** Amazon blocks automated reading, so no Amazon listing below has been opened or checked. Each Amazon link is a **search link** for the part; pick a listing, then confirm the part number, size and seller on the page before paying. Links to other sellers were read on 27 December unless marked.
 
@@ -82,26 +84,27 @@ Counts are from the model as saved and may change by one or two when the print f
 
 | Qty | Part | Where |
 |---|---|---|
-| 30 | M2.5 heat-set inserts | [Amazon search](https://www.amazon.com/s?k=M2.5+heat+set+inserts+brass) |
+| 34 | M2.5 heat-set inserts (30 case, 4 hinge blocks) | [Amazon search](https://www.amazon.com/s?k=M2.5+heat+set+inserts+brass) |
 | 14 | M2.5 frame screws, stainless | [Amazon search](https://www.amazon.com/s?k=M2.5+stainless+screw+assortment) |
 | 12 | M2.5 x 6 screws | Same assortment |
-| 8 | M2 heat-set inserts and M2 x 5 flat-head screws (screen bezel) | [Amazon search](https://www.amazon.com/s?k=M2+heat+set+inserts+brass) · [screws](https://www.amazon.com/s?k=M2+x+5mm+flat+head+stainless+screws) |
-| 2 | M12 x 1.5 screw-in pressure vent, opening at or below 5 kPa | Not chosen yet; a specific part is needed |
+| 11 | M2 heat-set inserts and M2 x 5 flat-head screws (screen bezel) | [Amazon search](https://www.amazon.com/s?k=M2+heat+set+inserts+brass) · [screws](https://www.amazon.com/s?k=M2+x+5mm+flat+head+stainless+screws) |
+| 2 | M12 x 1.5 screw-in pressure vent, opening at or below 5 kPa. WAIT | Not chosen yet; a specific rated part is needed before packs go in |
 | 1 | Compression spring, about 5.5 mm OD, 0.8 mm wire, 34 mm free length | [Amazon search](https://www.amazon.com/s?k=compression+spring+assortment+stainless); size is a guess |
 | 2 | 1.6 mm stainless pins (latch hooks) | [Amazon search](https://www.amazon.com/s?k=1.6mm+stainless+dowel+pin) |
 | - | Neutral-cure silicone sealant; structural adhesive for the wall strips | [Amazon search](https://www.amazon.com/s?k=neutral+cure+silicone+sealant+electronics) |
 | - | Closed-cell foam sheet, 2 to 3 mm (pack pads) | [Amazon search](https://www.amazon.com/s?k=closed+cell+foam+sheet+adhesive+3mm) |
 | - | Fine stainless mesh (vent screens); rubber grommets, 7 and 8 mm | [Amazon search](https://www.amazon.com/s?k=stainless+steel+mesh+sheet+fine) · [grommets](https://www.amazon.com/s?k=rubber+grommet+assortment) |
 | - | Anti-shatter screen film, 8 inch | [Amazon search](https://www.amazon.com/s?k=anti+shatter+screen+protector+film+8+inch+tablet+universal) |
-| 3 | More M2 heat-set inserts and M2 x 5 flat-head screws (bezel now has eleven) | Same packs as above |
 | 11 | Dock contact studs: M2 x 8 pan-head screws, nickel-plated brass, with M2 brass nuts | [Amazon search](https://www.amazon.com/s?k=M2+x+8mm+brass+pan+head+screw+nickel+plated) · [Amazon search](https://www.amazon.com/s?k=M2+brass+hex+nut) |
 | 11 | M2 sealing washers (fibre or silicone, about 0.5 mm) | [Amazon search](https://www.amazon.com/s?k=M2+silicone+sealing+washer) |
 | - | Electronics potting compound (pad boards, stud heads inside) | [Amazon search](https://www.amazon.com/s?k=electronics+potting+compound+silicone+two+part) |
 | - | 0.5 mm FR4 sheet (pack connector shims) | [Amazon search](https://www.amazon.com/s?k=FR4+sheet+0.5mm) |
 | - | Silicone foam sheet, 3 mm (connector keepers); foam edge tape (screen) | [Amazon search](https://www.amazon.com/s?k=silicone+foam+sheet+3mm+adhesive) |
-| 2 | Hinge torque insert, Reell TI-320-0.50-02 (0.50 N-m, knurled adapter for plastics), one per side; two give 1.0 N-m against about 0.6 N-m needed. Pocket drawn from a text copy of Reell's drawing, so prove it on the hinge test slice before buying more than two | [Reell TI-320](https://reell.com/products/friction-hinges/ti-320-torque-insert); single-unit seller not confirmed |
-| 4 | M2.5 heat-set inserts and M2.5 x 12 screws (hinge filler blocks) | Same packs as the frame screws |
+| 2 | Hinge torque insert, Reell TI-320-0.50-02 (0.50 N-m, knurled adapter for plastics), one per side. WAIT for the hinge test slice before buying more than two | [Reell TI-320](https://reell.com/products/friction-hinges/ti-320-torque-insert); ask Reell for a sample or distributor, single-unit seller not confirmed |
+| 4 | M2.5 x 12 screws (hinge filler blocks) | Same assortment as the frame screws |
+| - | Slow-cure epoxy (hinge inserts) and flexible adhesive (TPU corner pads) | [Amazon search](https://www.amazon.com/s?k=JB+Weld+plastic+bonder+epoxy) |
 | 2 | Dowel pin, 4 x 20 mm, stainless (hinge pins) | [Amazon search](https://www.amazon.com/s?k=4mm+x+20mm+stainless+dowel+pin) |
+| 1 each | Port sockets on short leads: USB-C panel socket, USB-A panel socket, 3.5 mm 4-pole (TRRS) panel jack. WAIT: measure against the port gallery | [Amazon search](https://www.amazon.com/s?k=USB-C+panel+mount+socket+short+cable) · [Amazon search](https://www.amazon.com/s?k=USB+A+panel+mount+socket+short+cable) · [Amazon search](https://www.amazon.com/s?k=3.5mm+TRRS+panel+mount+jack) |
 | - | Paracord for the handle | [Amazon search](https://www.amazon.com/s?k=550+paracord+olive+drab) |
 
 ## 7. Printing and metal
@@ -118,17 +121,25 @@ Draft, not cleared for power or vehicle use. Counts follow the model as saved on
 
 ### 8a. Metal to have cut (304 stainless)
 
-Order from an online laser-cutting service such as [SendCutSend](https://sendcutsend.com/materials/stainless-steel-304/) or [OSH Cut](https://www.oshcut.com/). SendCutSend's stock 304 thicknesses are 0.76, 1.22, 1.52, 1.88, 2.54, 3.18, 4.75 and 6.35 mm, so every part is being redrawn to one of those. Cutting files (DXF) come from the model once the last pass is checked. Do not order before then.
+Upload the DXF files in `TALARIA-8 steel cutting files.zip` to [SendCutSend](https://sendcutsend.com/materials/stainless-steel-304/) (or [OSH Cut](https://www.oshcut.com/)). All parts are 304 stainless, drawn in millimetres, one part per file, with thickness and quantity in each file name. The zip's order sheet lists every file. This table covers the laptop's steel as well as the cradle's.
 
 | Qty | Part | Stock thickness | Outline, about | Notes |
 |---|---|---|---|---|
-| 1 | Mounting plate | 6.35 mm | 170 x 216 mm | AMPS holes tapped M5, VESA 75 holes tapped M4; ask the service to tap, or tap by hand |
+| 1 | Mounting plate | 6.35 mm | 170 x 216 mm | Four holes tapped M5 (AMPS), four tapped M4 (VESA 75), four M5 and four M4 clearance holes countersunk from the underside. Add tapping and countersinking in the service's app, or do them by hand |
 | 2 | Latch plate | 6.35 mm | 21 x 40 mm | Deburr all edges |
 | 2 | Latch bracket plate | 3.18 mm | 22 x 50 mm | Welded to the mounting plate by a qualified welder |
-| 2 | Upper tongue | 3.18 mm | 30 x 22 mm | |
+| 2 | Upper tongue | 3.18 mm | 30 x 22 mm | Middle hole tapped M3 |
 | 2 | Lower tongue | 2.54 mm | 30 x 20 mm | |
 | 2 each | Front shim pad | 0.76, 1.22, 1.52 mm | 17 x 15 mm | Pick one pair at assembly |
-| 1 set | Laptop parts: wall strips, pack plates, socket liners, lanyard straps, frame stiffener, latch hooks and bolt | 0.76 or 1.22 mm, and 3.18 mm | Fits a 310 x 180 mm sheet and a 72 x 31 mm sheet | Thickness per part comes with the cutting files |
+| 2 | Laptop pack floor sheet (left, right) | 0.76 mm | 89 x 149 mm | |
+| 2 | Laptop inner pack wall strip with tabs | 0.76 mm | 148 x 22 mm | |
+| 2 | Laptop outer pack wall strip | 0.76 mm | 116 x 21 mm | |
+| 2 | Laptop lanyard backing strap (left, right) | 0.76 mm | 24 x 23 mm | |
+| 1 | Laptop frame front stiffener | 0.76 mm | 124 x 10.5 mm | |
+| 4 | Laptop rear socket liner blank | 0.76 mm | 19.6 x 6.5 mm | Trim to 4.0 mm deep |
+| 2 | Laptop front socket liner blank | 0.76 mm | 23.6 x 6.5 mm | Trim to 6.0 mm deep |
+| 1 | Laptop lid latch bolt | 3.18 mm | 66 x 10 mm | |
+| 2 | Laptop lid latch hook | 3.18 mm | 8 x 18 mm | 1.6 mm cross-pin hole; drill by hand if the service rejects it |
 
 Welding: the two bracket plates are welded to the mounting plate. Use a local welding shop if you do not TIG weld stainless.
 
@@ -142,8 +153,8 @@ Welding: the two bracket plates are welded to the mounting plate. Use a local we
 | 4 | M4 x 60 flat-head screws, stainless, with M4 nyloc nuts | [Amazon search](https://www.amazon.com/s?k=M4+x+60mm+flat+head+stainless+screw) · [Amazon search](https://www.amazon.com/s?k=M4+nyloc+nut+stainless) |
 | 4 | M5 x 30 flat-head screws, stainless, with M5 nyloc nuts | [Amazon search](https://www.amazon.com/s?k=M5+x+30mm+flat+head+stainless+screw) · [Amazon search](https://www.amazon.com/s?k=M5+nyloc+nut+stainless) |
 | 2 | M3 x 16 screws (tongue caps) | [Amazon search](https://www.amazon.com/s?k=M3+x+16mm+stainless+screw) |
-| 2 | Compression springs for the latch | [Amazon search](https://www.amazon.com/s?k=compression+spring+assortment+stainless); size and force are not settled |
-| - | M3 heat-set inserts and M3 x 8 screws (cover) | [Amazon search](https://www.amazon.com/s?k=M3+heat+set+inserts+brass); count comes with the print files |
+| 2 | Compression springs for the latch. WAIT | [Amazon search](https://www.amazon.com/s?k=compression+spring+assortment+stainless); size and force are not settled |
+| 12 | M3 heat-set inserts and M3 x 8 screws (cover; buy a pack, count is a guess) | [Amazon search](https://www.amazon.com/s?k=M3+heat+set+inserts+brass) |
 | 1 | Mount: VESA 75 pedestal or arm rated for at least 6 kg, or an AMPS base | [Amazon search](https://www.amazon.com/s?k=RAM+mount+VESA+75+plate); VESA is the stronger pattern |
 
 ### 8c. Electronics inside the cradle
@@ -151,14 +162,14 @@ Welding: the two bracket plates are welded to the mounting plate. Use a local we
 | Qty | Part | Where | Notes |
 |---|---|---|---|
 | 1 | Cigarette-lighter plug lead, fused, 16 AWG, about 2 m | [Amazon search](https://www.amazon.com/s?k=fused+cigarette+lighter+plug+16+AWG+pigtail) | Fit a 5 A fuse in the plug as well |
-| 1 | ATO/ATC blade fuse holder, sealed, panel or inline type | [Amazon search](https://www.amazon.com/s?k=ATO+ATC+blade+fuse+holder+waterproof) | Must fit a 24 x 9 x 20 mm space; measure before buying |
+| 1 | ATO/ATC blade fuse holder, sealed, panel or inline type. WAIT: measure | [Amazon search](https://www.amazon.com/s?k=ATO+ATC+blade+fuse+holder+waterproof) | Must fit a 24 x 9 x 20 mm space; measure before buying |
 | 1 pack | ATO/ATC blade fuses, 5 A | [Amazon search](https://www.amazon.com/s?k=ATC+blade+fuse+5+amp) | One fitted, one spare |
 | 1 | Small blade fuse puller | [Amazon search](https://www.amazon.com/s?k=blade+fuse+puller) | A printed one is drawn too |
 | 1 | 12 V automotive surge protector or TVS diode (SMBJ18A class) | [Amazon search](https://www.amazon.com/s?k=SMBJ18A+TVS+diode) | Not designed yet |
 | 1 | 12 V to 5 V buck converter, 3 A or more | [Amazon search](https://www.amazon.com/s?k=12V+to+5V+3A+buck+converter+module) | Powers the hub and its four sockets |
-| 1 | USB 2.0 four-port hub board | [Amazon search](https://www.amazon.com/s?k=USB+2.0+hub+board+4+port+module) | Board must fit the rear pocket; measure before buying |
+| 1 | USB 2.0 four-port hub board. WAIT: measure | [Amazon search](https://www.amazon.com/s?k=USB+2.0+hub+board+4+port+module) | Board must fit the rear pocket; measure before buying |
 | 4 | USB-A panel socket, rear face | [Amazon search](https://www.amazon.com/s?k=USB+A+female+panel+mount+socket+solder) | |
-| 11 | Spring (pogo) pins, about 1.5 mm, rated 3 A or more each, sealed type | [Amazon search](https://www.amazon.com/s?k=pogo+pin+3A+spring+loaded+contact) | Rating matters more than size; the block is redrawn to the pin you buy |
+| 11 | Spring (pogo) pins, about 1.5 mm, rated 3 A or more each, sealed type. WAIT | [Amazon search](https://www.amazon.com/s?k=pogo+pin+3A+spring+loaded+contact) | Rating matters more than size; the block is redrawn to the pin you buy |
 | 1 | Protoboard or small custom board for the pin block | [Amazon search](https://www.amazon.com/s?k=double+sided+prototype+board+FR4) | |
 | - | 16 AWG and 22 AWG silicone wire, heat-shrink, braided sleeve | [Amazon search](https://www.amazon.com/s?k=16+AWG+silicone+wire+red+black) | |
 
@@ -176,8 +187,7 @@ These belong on the power board, which is not designed yet.
 
 | Item | What decides it |
 |---|---|
-| Hinge torque insert part number | Reell's sales drawing and a single-unit source |
-| Port sockets: USB-C, USB-A, 3.5 mm 4-pole jack | Gallery depth in the final model |
+| A single-unit source for the Reell TI-320 | Reell's reply |
 | Display adapter board, backlight driver, power board | Winstar's answers and the bench work |
 | Latch springs, pogo pin part, fuse holder part | Bench trial of the printed cradle |
 | Real pressure vents | A rated part that opens at or below 5 kPa |
