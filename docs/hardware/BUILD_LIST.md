@@ -120,7 +120,7 @@ Counts are from the model as saved and may change by one or two when the print f
 | - | Aluminium foil tape (pack bay walls beside the Armor Case); lap polyimide tape over both ends of each foil strip | [Amazon search](https://www.amazon.com/s?k=aluminum+foil+tape) |
 | 1 | Conformal coating for the Q6A: MG Chemicals 419D acrylic (55 mL bottle or aerosol), peelable mask or polyimide tape, 365 nm UV torch, 99% isopropyl alcohol | [Amazon search](https://www.amazon.com/s?k=MG+Chemicals+419D+conformal+coating) · [Amazon search](https://www.amazon.com/s?k=365nm+UV+flashlight) |
 | 2 | HOTHMI 30-pin FPC connector for the screen (adapter board) | [HOTHMI add-on](https://www.hothmi.com/product/8-mipi-dsi-display-capacitive-touch-screen/) |
-| - | Screen mounting: 0.4 mm double-sided VHB-type foam tape, 4 mm wide (lens to ledge); 0.3 mm foam gasket tape (bezel to lens); 1.0 mm soft foam sheet, 181 x 111 mm (behind the screen) | [Amazon search](https://www.amazon.com/s?k=3M+VHB+tape+4mm+wide+0.4mm) · [Amazon search](https://www.amazon.com/s?k=foam+gasket+tape+0.3mm) |
+| - | Screen mounting: 0.4 mm double-sided VHB-type foam tape, 4 mm wide, about 0.5 m (lens to ledge; none on the ribbon end); 1.0 mm soft compressible foam gasket tape (bezel to lens, squeezed about 0.25 mm); 1.0 mm soft foam sheet, 156 x 111 mm with one corner cut away over the ribbon route (behind the screen). Nine TPU coax keepers are printed. | [Amazon search](https://www.amazon.com/s?k=3M+VHB+tape+4mm+wide+0.4mm) · [Amazon search](https://www.amazon.com/s?k=soft+foam+gasket+tape+1mm+adhesive) |
 | - | Paracord for the handle | [Amazon search](https://www.amazon.com/s?k=550+paracord+olive+drab) |
 
 ## 7. Printing and metal
