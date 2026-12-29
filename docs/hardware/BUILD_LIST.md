@@ -15,7 +15,7 @@ Nothing here has been ordered. The design is cleared only for an unpowered fit, 
 - Processor board: Radxa Dragon Q6A, 8 GB.
 - Cooling: Radxa Armor Case 7056A (passive) with a small 5 V blower; the copper fan case is out of stock.
 - Lid opens a full 180 degrees; no lid stop.
-- Screen: Winstar WF80GSYAUMNG0, 8 inch, 800 x 1280, capacitive touch, 900 nits (per Winstar).
+- Screen: HOTHMI TFT-H080A11HDIFT4C30 (ordered 29 Dec); was Winstar WF80GSYAUMNG0, 8 inch, 800 x 1280, capacitive touch, 900 nits (per Winstar).
 - Keyboard: DSI IKB89 (220 x 110 x 9 mm, silicone, touchpad).
 - Battery: two RRC2020 smart packs, fixed inside.
 - Radios: Wi-Fi/Bluetooth (on the Q6A), GPS, RTL-SDR, small LoRa kit in the lid.
@@ -40,7 +40,7 @@ Nothing here has been ordered. The design is cleared only for an unpowered fit, 
 
 | Qty | Part | Where | Price |
 |---|---|---|---|
-| 1 | Winstar WF80GSYAUMNG0 (the version ending MNG0) | Not on Amazon. [Winstar page](https://www.winstar.com.tw/products/tft-lcd/ips-tft/8-inch-touchscreen-display.html); First Components (link given earlier in the project); search DigiKey for the part number | EUR 85.10 at First Components when last seen. Get 900 cd/m² confirmed in writing |
+| 1 | Screen: HOTHMI TFT-H080A11HDIFT4C30, 8 in, 800 x 1280, 4-lane MIPI DSI, aTouch capacitive, optical bonding, 450 cd/m2, 124.6 x 194.1 x 4.7 mm | [HOTHMI](https://www.hothmi.com/product/8-mipi-dsi-display-capacitive-touch-screen/) | $55 to $78. ORDERED 29 Dec. Replaces the Winstar WF80GSYAUMNG0, which could not be bought. Driver IC JD9365; needs an adapter board with a 22.5 to 27.2 V, 75 mA backlight driver |
 | 1 | DSI IKB89 keyboard | [DSI shop](https://dsi-keyboards.com/?p=70367) · [Amazon search](https://www.amazon.com/s?k=DSI+IKB89+waterproof+keyboard+touchpad) | $72.50 at DSI, in stock |
 | 1 | Panasonic FZ-VNPM11AU stylus | [Amazon search](https://www.amazon.com/s?k=Panasonic+FZ-VNPM11AU+stylus) · eBay | About $20 to $25 |
 
@@ -119,6 +119,8 @@ Counts are from the model as saved and may change by one or two when the print f
 | 2 | 10k NTC bead thermistors (pack bay wall sensors), thermal epoxy, polyimide tape | [Amazon search](https://www.amazon.com/s?k=10k+NTC+thermistor+bead+3mm) · [Amazon search](https://www.amazon.com/s?k=thermal+epoxy+adhesive) · [Amazon search](https://www.amazon.com/s?k=polyimide+tape+10mm) |
 | - | Aluminium foil tape (pack bay walls beside the Armor Case); lap polyimide tape over both ends of each foil strip | [Amazon search](https://www.amazon.com/s?k=aluminum+foil+tape) |
 | 1 | Conformal coating for the Q6A: MG Chemicals 419D acrylic (55 mL bottle or aerosol), peelable mask or polyimide tape, 365 nm UV torch, 99% isopropyl alcohol | [Amazon search](https://www.amazon.com/s?k=MG+Chemicals+419D+conformal+coating) · [Amazon search](https://www.amazon.com/s?k=365nm+UV+flashlight) |
+| 2 | HOTHMI 30-pin FPC connector for the screen (adapter board) | [HOTHMI add-on](https://www.hothmi.com/product/8-mipi-dsi-display-capacitive-touch-screen/) |
+| - | Screen mounting: 0.4 mm double-sided VHB-type foam tape, 4 mm wide (lens to ledge); 0.3 mm foam gasket tape (bezel to lens); 1.0 mm soft foam sheet, 181 x 111 mm (behind the screen) | [Amazon search](https://www.amazon.com/s?k=3M+VHB+tape+4mm+wide+0.4mm) · [Amazon search](https://www.amazon.com/s?k=foam+gasket+tape+0.3mm) |
 | - | Paracord for the handle | [Amazon search](https://www.amazon.com/s?k=550+paracord+olive+drab) |
 
 ## 7. Printing and metal
